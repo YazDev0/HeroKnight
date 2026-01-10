@@ -1,0 +1,1261 @@
+fileFormatVersion: 2
+guid: 6d583287eebfff74598dbfeea9494a7e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7369831266314953463
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_0
+  - first:
+      213: 3802973287435844191
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_1
+  - first:
+      213: 5833561986880234047
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_2
+  - first:
+      213: 5027310075788657217
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_3
+  - first:
+      213: -752895161882099373
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_4
+  - first:
+      213: -2137991644017863758
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_5
+  - first:
+      213: 5798708672286299409
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_6
+  - first:
+      213: -5906303749978089835
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_7
+  - first:
+      213: 30907407315417392
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_8
+  - first:
+      213: 6452136749721532517
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_9
+  - first:
+      213: 3831451851900066468
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_10
+  - first:
+      213: -705871518184513548
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_11
+  - first:
+      213: 4446421704967723360
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_12
+  - first:
+      213: 3807240173681313596
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_13
+  - first:
+      213: -4235287467475504514
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_14
+  - first:
+      213: 3573005290087184086
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_15
+  - first:
+      213: -1237726732042734486
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_16
+  - first:
+      213: -3393155278107613251
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_17
+  - first:
+      213: 6730790690593501475
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_18
+  - first:
+      213: -3595516827538132661
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_19
+  - first:
+      213: 2951483366993130991
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_20
+  - first:
+      213: 2428979499774706836
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_21
+  - first:
+      213: -1131369962397795013
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_22
+  - first:
+      213: -3456586778045929922
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_23
+  - first:
+      213: 5182593359070861220
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_24
+  - first:
+      213: 1101679856844848502
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_25
+  - first:
+      213: 6308653760290916211
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_26
+  - first:
+      213: 152876690784276900
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_27
+  - first:
+      213: 7974818397451382384
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_28
+  - first:
+      213: 6484230776824778251
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_29
+  - first:
+      213: -5593608111095567529
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_30
+  - first:
+      213: 1388126045223371195
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_31
+  - first:
+      213: 1325654331020196526
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_32
+  - first:
+      213: -3683446103275534053
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_33
+  - first:
+      213: 2150681000299298516
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_34
+  - first:
+      213: 1652213469269425202
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_35
+  - first:
+      213: -7941669032599833621
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_36
+  - first:
+      213: 5183749698618064830
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_37
+  - first:
+      213: -5278696088237793393
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_38
+  - first:
+      213: 3110353816676707986
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_39
+  - first:
+      213: -3582397751317937196
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_40
+  - first:
+      213: 9195260336589249109
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_41
+  - first:
+      213: 7234321813080763395
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_42
+  - first:
+      213: 4165377882769999010
+    second: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1306
+        width: 207
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ddab4a28919b990800000000000000
+      internalID: -7369831266314953463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_1
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 1307
+        width: 207
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ab9ef4e00e6c430800000000000000
+      internalID: 3802973287435844191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_2
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 1307
+        width: 209
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32e73338b9f4f050800000000000000
+      internalID: 5833561986880234047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_3
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 1308
+        width: 212
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142002bc0e794c540800000000000000
+      internalID: 5027310075788657217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_4
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1308
+        width: 212
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35148ead6dd2d85f0800000000000000
+      internalID: -752895161882099373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_5
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 1309
+        width: 213
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3df856de35452e0800000000000000
+      internalID: -2137991644017863758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1048
+        width: 215
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1151a9780d6297050800000000000000
+      internalID: 5798708672286299409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_7
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 1048
+        width: 215
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5969ff64808980ea0800000000000000
+      internalID: -5906303749978089835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_8
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 1047
+        width: 212
+        height: 255
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 039b6f98f1ecd6000800000000000000
+      internalID: 30907407315417392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_9
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 1046
+        width: 211
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568356160389a8950800000000000000
+      internalID: 6452136749721532517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_10
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1046
+        width: 210
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aa148ec82d0c2530800000000000000
+      internalID: 3831451851900066468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_11
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 1046
+        width: 208
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffdb85189d3436f0800000000000000
+      internalID: -705871518184513548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_12
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 784
+        width: 208
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06910368bfcd4bd30800000000000000
+      internalID: 4446421704967723360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_13
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 771
+        width: 207
+        height: 267
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c370fde24c806d430800000000000000
+      internalID: 3807240173681313596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_14
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 783
+        width: 205
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e727573ec7c3935c0800000000000000
+      internalID: -4235287467475504514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_15
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 782
+        width: 204
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6fc38716dd59130800000000000000
+      internalID: 3573005290087184086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_16
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 782
+        width: 203
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64769f4816b2dee0800000000000000
+      internalID: -1237726732042734486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_17
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 777
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db767a4904719e0d0800000000000000
+      internalID: -3393155278107613251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_18
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 782
+        width: 204
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321f45ac872986d50800000000000000
+      internalID: 6730790690593501475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_19
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 521
+        width: 203
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4176a6ce782a1ec0800000000000000
+      internalID: -3595516827538132661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_20
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 771
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe579121c76c5f820800000000000000
+      internalID: 2951483366993130991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_21
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 774
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49407ca5cf775b120800000000000000
+      internalID: 2428979499774706836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_22
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 523
+        width: 208
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d7bb173019c40f0800000000000000
+      internalID: -1131369962397795013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_23
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 524
+        width: 211
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36a24f93acb700d0800000000000000
+      internalID: -3456586778045929922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_24
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 522
+        width: 205
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a797b693354ce740800000000000000
+      internalID: 5182593359070861220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_25
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 522
+        width: 207
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67db07b2ef3f94f00800000000000000
+      internalID: 1101679856844848502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_26
+      rect:
+        serializedVersion: 2
+        x: 666
+        y: 523
+        width: 207
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37782199b27dc8750800000000000000
+      internalID: 6308653760290916211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_27
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 764
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a152a05a802f1200800000000000000
+      internalID: 152876690784276900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 263
+        width: 212
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07ee650841f3cae60800000000000000
+      internalID: 7974818397451382384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_29
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 264
+        width: 214
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ecb4e598d9cf950800000000000000
+      internalID: 6484230776824778251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_30
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 265
+        width: 217
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ba7652f038f52b0800000000000000
+      internalID: -5593608111095567529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_31
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 266
+        width: 217
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1c105984d934310800000000000000
+      internalID: 1388126045223371195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_32
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 255
+        width: 217
+        height: 267
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaaba67279ba56210800000000000000
+      internalID: 1325654331020196526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_33
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 265
+        width: 216
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1907f8e845c1ecc0800000000000000
+      internalID: -3683446103275534053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_34
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4
+        width: 215
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de750899f0c8dd10800000000000000
+      internalID: 2150681000299298516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_35
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 4
+        width: 215
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c7be08567dde610800000000000000
+      internalID: 1652213469269425202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_36
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 3
+        width: 212
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3ba24771689c190800000000000000
+      internalID: -7941669032599833621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_37
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 250
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebffaaed2e060f740800000000000000
+      internalID: 5183749698618064830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_38
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 253
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f975f10ed4eb6b0800000000000000
+      internalID: -5278696088237793393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_39
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 244
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29eabc021523a2b20800000000000000
+      internalID: 3110353816676707986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_40
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 3
+        width: 211
+        height: 252
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d3498cb934c84ec0800000000000000
+      internalID: -3582397751317937196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_41
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 3
+        width: 212
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a14abbe802c9f70800000000000000
+      internalID: 9195260336589249109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_42
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 242
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ce9832c59756460800000000000000
+      internalID: 7234321813080763395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_43
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 3
+        width: 212
+        height: 249
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a446c18d156ec930800000000000000
+      internalID: 4165377882769999010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_0: -7369831266314953463
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_1: 3802973287435844191
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_10: 3831451851900066468
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_11: -705871518184513548
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_12: 4446421704967723360
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_13: 3807240173681313596
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_14: -4235287467475504514
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_15: 3573005290087184086
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_16: -1237726732042734486
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_17: -3393155278107613251
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_18: 6730790690593501475
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_19: -3595516827538132661
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_2: 5833561986880234047
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_20: 2951483366993130991
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_21: 2428979499774706836
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_22: -1131369962397795013
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_23: -3456586778045929922
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_24: 5182593359070861220
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_25: 1101679856844848502
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_26: 6308653760290916211
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_27: 152876690784276900
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_28: 7974818397451382384
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_29: 6484230776824778251
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_3: 5027310075788657217
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_30: -5593608111095567529
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_31: 1388126045223371195
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_32: 1325654331020196526
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_33: -3683446103275534053
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_34: 2150681000299298516
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_35: 1652213469269425202
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_36: -7941669032599833621
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_37: 5183749698618064830
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_38: -5278696088237793393
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_39: 3110353816676707986
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_4: -752895161882099373
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_40: -3582397751317937196
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_41: 9195260336589249109
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_42: 7234321813080763395
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_43: 4165377882769999010
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_5: -2137991644017863758
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_6: 5798708672286299409
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_7: -5906303749978089835
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_8: 30907407315417392
+      A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_9: 6452136749721532517
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
