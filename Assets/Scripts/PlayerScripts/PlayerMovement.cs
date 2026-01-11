@@ -6,11 +6,10 @@ public class PlayerMovement : MonoBehaviour
 {
 
     [SerializeField ]private float speed = 5f;
-    private Vector2 movement;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Animator _animator;
     private float xPosLastFrame;
-
+    private Vector2 movement;
 
     private void Start()
     {
@@ -31,14 +30,7 @@ public class PlayerMovement : MonoBehaviour
         float input = Input.GetAxisRaw("Horizontal");
         movement.x = input * speed * Time.deltaTime;
         transform.Translate(movement);
-        if(input != 0)
-        {
-            _animator.SetBool("isRunning", true);
-        }
-        else
-                {
-            _animator.SetBool("isRunning", false);
-        }
+     
 
 
     }
