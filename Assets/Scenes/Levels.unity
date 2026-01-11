@@ -1143,6 +1143,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5376022875730634505, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
       insertIndex: -1
       addedObject: {fileID: 243151075736555654}
+    - targetCorrespondingSourceObject: {fileID: 5376022875730634505, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 243151075736555655}
+    - targetCorrespondingSourceObject: {fileID: 5376022875730634505, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 243151075736555657}
+    - targetCorrespondingSourceObject: {fileID: 5376022875730634505, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 243151075736555656}
   m_SourcePrefab: {fileID: 100100000, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
 --- !u!1 &243151075736555644 stripped
 GameObject:
@@ -1286,10 +1295,56 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6b205da64f7d064885b13c95d72109f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  comboSystem: {fileID: 243151075736555655}
+--- !u!114 &243151075736555655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243151075736555644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 823f2266f0cd927479415c2f453cc422, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxCombo: 2
+  attackDelay: 0.1
+--- !u!114 &243151075736555656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243151075736555644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b9da6159faded849999d389da256177, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackPoint: {fileID: 412224775}
+  attackRadius: 0.5
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  enemyTag: Enemy
+  attack1Damage: 1
+  attack2Damage: 2
+  playerSprite: {fileID: 243151075736555649}
+  hitDelay: 0.05
+--- !u!114 &243151075736555657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 243151075736555644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8fa17b798ca2474a908d11d17710c5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   movementState: {fileID: 243151075736555653}
-  attack1Duration: 0.2
-  attack2Duration: 0.4
-  comboWindow: 0.4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
