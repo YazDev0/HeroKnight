@@ -9,55 +9,66 @@ public class ComboSystem : MonoBehaviour
 
     [Header("Combo Settings")]
     [SerializeField] private int maxCombo = 2;
-    [SerializeField] private float attackDelay = 0.05f; // Delay ﬁ»·  ‰›Ì– «·÷—»…
+    [SerializeField] private float attackDelay = 0.05f;
 
     private int currentComboIndex = 0;
     private bool isAttacking = false;
-    private bool bufferedInput = false;
+    private bool inputBuffered = false;
 
     public void RegisterAttackInput()
     {
         if (isAttacking)
         {
-            bufferedInput = true; // ‰Œ“‰ «·÷€ÿ…
+            inputBuffered = true; // ‰Œ“‰ «·÷€ÿ…
             return;
         }
 
-        StartCoroutine(TriggerAttack(currentComboIndex + 1));
+        StartNextAttack();
+    }
+
+    private void StartNextAttack()
+    {
+        currentComboIndex++;
+
+        if (currentComboIndex > maxCombo)
+            currentComboIndex = 1;
+
+        StartCoroutine(TriggerAttack(currentComboIndex));
     }
 
     private IEnumerator TriggerAttack(int attackIndex)
     {
         isAttacking = true;
-        currentComboIndex = attackIndex;
 
         yield return new WaitForSeconds(attackDelay);
 
-        OnComboAttack?.Invoke(currentComboIndex);
+        OnComboAttack?.Invoke(attackIndex);
 
-        // ‰‰ Ÿ— „œ… «·√‰Ì„Ì‘‰ √Ê Ì„ﬂ‰  ⁄œÌ·Â« Õ”» Animation Event
-        float attackDuration = GetAttackDuration(currentComboIndex);
+        float attackDuration = GetAttackDuration(attackIndex);
         yield return new WaitForSeconds(attackDuration);
 
         isAttacking = false;
 
-        if (bufferedInput && currentComboIndex < maxCombo)
+        if (inputBuffered)
         {
-            bufferedInput = false;
-            StartCoroutine(TriggerAttack(currentComboIndex + 1));
-        }
-        else
-        {
-            currentComboIndex = 0;
-            OnComboEnd?.Invoke();
+            inputBuffered = false;
+            StartNextAttack();
         }
     }
 
     private float GetAttackDuration(int attackIndex)
     {
-        // Ì„ﬂ‰ ÷»ÿ «·Êﬁ  Õ”» ﬂ· ÂÃÊ„ √Ê —»ÿÂ »‹ Animation Events
         if (attackIndex == 1) return 0.35f;
         if (attackIndex == 2) return 0.4f;
         return 0.35f;
+    }
+
+    // Animation Event (¬Œ— ÷—»… ›ﬁÿ)
+    public void EndComboEvent()
+    {
+        currentComboIndex = 0;
+        isAttacking = false;
+        inputBuffered = false;
+        OnComboEnd?.Invoke();
     }
 }
