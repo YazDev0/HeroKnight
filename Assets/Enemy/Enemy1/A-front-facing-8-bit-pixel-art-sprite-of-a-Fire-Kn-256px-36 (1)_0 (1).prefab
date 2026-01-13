@@ -237,7 +237,10 @@ MonoBehaviour:
   attackDamage: 1
   attackCooldown: 1.5
   betweenAttacksDelay: 1.66
-  attackAnimationLength: 1
+  deathParticlePrefab: {fileID: 0}
+  particleDestroyTime: 1
+  deathSound: {fileID: 0}
+  disableSpriteOnDeath: 1
   showGizmos: 1
   patrolColor: {r: 0, g: 1, b: 0, a: 1}
   detectionColor: {r: 1, g: 0.5, b: 0, a: 0.5}

@@ -29,15 +29,18 @@ public class EnhancedEnemyState : MonoBehaviour
 
     [Header("Attack Settings")]
     [SerializeField] private int attackDamage = 10;
-    [SerializeField] private float attackCooldown = 1.5f; // ⭐ هذا الكولداون
+    [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float betweenAttacksDelay = 1.0f;
     private bool isAttacking = false;
     private bool canAttack = true;
     private Coroutine attackDelayCoroutine;
     private float lastAttackTime = 0f;
 
-    [Header("Animation Settings")]
-    [SerializeField] private float attackAnimationLength = 0.8f; // طول أنيميشن الهجوم
+    [Header("Death Settings")]
+    [SerializeField] private GameObject deathParticlePrefab; // ⭐ بارتكل الموت الجديد
+    [SerializeField] private float particleDestroyTime = 2f;
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private bool disableSpriteOnDeath = true;
 
     [Header("Gizmos Settings")]
     [SerializeField] private bool showGizmos = true;
@@ -53,10 +56,7 @@ public class EnhancedEnemyState : MonoBehaviour
 
         currentState = EnemyState.Patrol;
 
-        Debug.Log("✅ نظام العدو مع كولداون الأنيميشن يعمل");
-
-        // ⭐ حساب طول أنيميشن الهجوم تلقائياً
-        CalculateAttackAnimationLength();
+        Debug.Log("✅ نظام العدو مع بارتكل الموت يعمل");
     }
 
     void Update()
@@ -65,29 +65,12 @@ public class EnhancedEnemyState : MonoBehaviour
 
         CheckPlayerDetection();
         UpdateEnemyBehavior();
-        UpdateCooldown();
         UpdateAnimation();
 
         // Debug
         if (Input.GetKeyDown(KeyCode.F1))
         {
             DebugCooldownStatus();
-        }
-    }
-
-    void CalculateAttackAnimationLength()
-    {
-        if (animator != null && animator.runtimeAnimatorController != null)
-        {
-            foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
-            {
-                if (clip.name == "AttackEnemy")
-                {
-                    attackAnimationLength = clip.length;
-                    Debug.Log($"📏 طول أنيميشن الهجوم: {attackAnimationLength:F2} ثانية");
-                    break;
-                }
-            }
         }
     }
 
@@ -105,20 +88,16 @@ public class EnhancedEnemyState : MonoBehaviour
 
         bool isPlayerOnSameLevel = verticalDistance <= verticalTolerance;
 
-        // ⭐ التحقق من الكولداون قبل السماح بالهجوم
         bool isCooldownOver = Time.time >= lastAttackTime + attackCooldown;
 
-        // الهجوم أولاً (مع التحقق من الكولداون)
         if (distanceToPlayer <= attackRange && isPlayerOnSameLevel && canAttack && !isAttacking && isCooldownOver)
         {
             SetState(EnemyState.Attack);
         }
-        // ثم المطاردة
         else if (distanceToPlayer <= detectionRange && isPlayerOnSameLevel && !isAttacking)
         {
             SetState(EnemyState.Chase);
         }
-        // إذا ابتعد اللاعب
         else if ((currentState == EnemyState.Chase || currentState == EnemyState.Attack || currentState == EnemyState.AttackDelay)
                 && distanceToPlayer > detectionRange)
         {
@@ -143,7 +122,6 @@ public class EnhancedEnemyState : MonoBehaviour
                 break;
 
             case EnemyState.AttackDelay:
-                // لا شيء - مجرد انتظار
                 rb.linearVelocity = Vector2.zero;
                 break;
 
@@ -163,7 +141,6 @@ public class EnhancedEnemyState : MonoBehaviour
             return;
         }
 
-        // إذا كان ينتظر
         if (isWaiting)
         {
             waitTimer += Time.deltaTime;
@@ -178,14 +155,10 @@ public class EnhancedEnemyState : MonoBehaviour
             return;
         }
 
-        // تحديد نقطة الهدف
         Transform targetPoint = movingRight ? rightPatrolPoint : leftPatrolPoint;
-
-        // التحرك نحو الهدف
         Vector2 direction = (targetPoint.position - transform.position).normalized;
         rb.linearVelocity = direction * patrolSpeed;
 
-        // التحقق من الوصول للنقطة
         float distanceToTarget = Vector2.Distance(transform.position, targetPoint.position);
 
         if (distanceToTarget < 0.2f)
@@ -209,61 +182,116 @@ public class EnhancedEnemyState : MonoBehaviour
 
     void StartAttack()
     {
-        // توقف عن الحركة
         rb.linearVelocity = Vector2.zero;
 
-        // ابدأ الهجوم إذا كان جاهز والكولداون انتهى
         if (!isAttacking && canAttack && Time.time >= lastAttackTime + attackCooldown)
         {
             Debug.Log("⚔️ بدء الهجوم!");
             isAttacking = true;
             canAttack = false;
-            lastAttackTime = Time.time; // ⭐ تحديث وقت آخر هجوم
+            lastAttackTime = Time.time;
 
-            animator.Play("AttackEnemy", 0, 0f);
-
-            // ⭐ بدء كوروتين للتحقق من انتهاء الأنيميشن
-            StartCoroutine(MonitorAttackAnimation());
+            if (animator != null)
+                animator.Play("AttackEnemy", 0, 0f);
         }
     }
 
-    IEnumerator MonitorAttackAnimation()
+    // ============ الموت ببارتكل ============
+
+    public void Die()
     {
-        // انتظار حتى ينتهي أنيميشن الهجوم
-        yield return new WaitForSeconds(attackAnimationLength);
+        if (currentState == EnemyState.Death) return;
 
-        // إذا كان لا يزال في حالة الهجوم، ننهيه
-        if (currentState == EnemyState.Attack && isAttacking)
-        {
-            OnAttackAnimationComplete();
-        }
-    }
+        SetState(EnemyState.Death);
+        rb.linearVelocity = Vector2.zero;
 
-    void OnAttackAnimationComplete()
-    {
-        Debug.Log("🎬 انتهى أنيميشن الهجوم");
-        isAttacking = false;
+        // ⭐⭐⭐ تعطيل الأنيميشن والمكونات ⭐⭐⭐
+        if (animator != null)
+            animator.enabled = false;
 
-        // الانتقال إلى حالة التأخير بين الضربات
-        SetState(EnemyState.AttackDelay);
+        if (disableSpriteOnDeath && spriteRenderer != null)
+            spriteRenderer.enabled = false;
 
-        // تشغيل أنيميشن Idle أثناء التأخير
-        animator.Play("IdleEnemy");
+        // تعطيل الكولايذر إذا وجد
+        Collider2D collider = GetComponent<Collider2D>();
+        if (collider != null)
+            collider.enabled = false;
 
-        // بدء تأخير بين الضربات
+        // ⭐⭐⭐ توليد بارتكل الموت ⭐⭐⭐
+        SpawnDeathParticles();
+
+        // ⭐⭐⭐ تشغيل صوت الموت ⭐⭐⭐
+        PlayDeathSound();
+
+        // ⭐⭐⭐ إلغاء أي كوروتين جاري ⭐⭐⭐
         if (attackDelayCoroutine != null)
+        {
             StopCoroutine(attackDelayCoroutine);
+            attackDelayCoroutine = null;
+        }
 
-        attackDelayCoroutine = StartCoroutine(WaitAndDecideNextAction());
+        // ⭐⭐⭐ تدمير العدو بعد مدة ⭐⭐⭐
+        Invoke("DestroyEnemy", 0.5f);
     }
 
-    void UpdateCooldown()
+    void SpawnDeathParticles()
     {
-        // ⭐ عرض حالة الكولداون في Gizmos
-        // الكولداون يتحكم به lastAttackTime
+        if (deathParticlePrefab != null)
+        {
+            // توليد البارتكل في مكان العدو
+            GameObject particle = Instantiate(deathParticlePrefab, transform.position, Quaternion.identity);
+
+            // تدمير البارتكل بعد فترة
+            Destroy(particle, particleDestroyTime);
+
+            Debug.Log($"💥 تم توليد بارتكل الموت: {deathParticlePrefab.name}");
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ deathParticlePrefab غير معين! لا يوجد بارتكل للموت");
+
+            // بديل: إنشاء بارتكل بسيط برمجياً
+            CreateSimpleParticle();
+        }
     }
 
-    // ============ أحداث الأنيميشن ============
+    void CreateSimpleParticle()
+    {
+        // إنشاء بارتكل بسيط برمجياً إذا مافيه بريفاب
+        GameObject simpleParticle = new GameObject("SimpleDeathParticle");
+        simpleParticle.transform.position = transform.position;
+
+        ParticleSystem ps = simpleParticle.AddComponent<ParticleSystem>();
+        var main = ps.main;
+        main.startColor = Color.red;
+        main.startSize = 0.5f;
+        main.startSpeed = 5f;
+        main.startLifetime = 1f;
+
+        var emission = ps.emission;
+        emission.rateOverTime = 50f;
+
+        var shape = ps.shape;
+        shape.shapeType = ParticleSystemShapeType.Sphere;
+
+        Destroy(simpleParticle, 1f);
+    }
+
+    void PlayDeathSound()
+    {
+        if (deathSound != null)
+        {
+            AudioSource.PlayClipAtPoint(deathSound, transform.position);
+        }
+    }
+
+    void DestroyEnemy()
+    {
+        Debug.Log($"☠️ تم تدمير العدو: {gameObject.name}");
+        Destroy(gameObject);
+    }
+
+    // ============ باقي الدوال (بدون تعديل) ============
 
     public void OnAttackHit()
     {
@@ -273,67 +301,46 @@ public class EnhancedEnemyState : MonoBehaviour
 
     public void OnAttackEnd()
     {
-        // ⭐ هذا الحدث يُستدعى من نهاية الأنيميشن
-        Debug.Log("🏁 حدث نهاية الأنيميشن");
-
-        // هذا احتياطي في حال MonitorAttackAnimation ما اشتغل
         if (isAttacking)
         {
-            OnAttackAnimationComplete();
+            isAttacking = false;
+            SetState(EnemyState.AttackDelay);
         }
     }
 
     IEnumerator WaitAndDecideNextAction()
     {
-        Debug.Log($"⏳ انتظار {betweenAttacksDelay} ثانية...");
-
-        // انتظار التأخير بين الضربات
         yield return new WaitForSeconds(betweenAttacksDelay);
 
-        // بعد انتهاء التأخير، تقرير الخطوة التالية
         if (player != null && currentState == EnemyState.AttackDelay)
         {
             float distance = Vector2.Distance(transform.position, player.position);
             float verticalDistance = Mathf.Abs(transform.position.y - player.position.y);
-
-            Debug.Log($"📏 بعد التأخير - المسافة: {distance:F1}, الارتفاع: {verticalDistance:F1}");
-
-            // ⭐ التحقق من الكولداون قبل السماح بالهجوم التالي
             bool isCooldownOver = Time.time >= lastAttackTime + attackCooldown;
 
-            // إذا اللاعب لا يزال في مدى الهجوم والكولداون انتهى
             if (distance <= attackRange && verticalDistance <= verticalTolerance && isCooldownOver)
             {
-                Debug.Log("🔁 اللاعب لا يزال قريباً والكولداون انتهى، تكرار الهجوم");
                 canAttack = true;
                 SetState(EnemyState.Attack);
             }
-            // إذا الكولداون ما انتهى لكن اللاعب قريب
             else if (distance <= attackRange && verticalDistance <= verticalTolerance && !isCooldownOver)
             {
-                float remainingCooldown = (lastAttackTime + attackCooldown) - Time.time;
-                Debug.Log($"⏰ اللاعب قريب لكن الكولداون باقي: {remainingCooldown:F1} ثانية");
                 canAttack = true;
-                SetState(EnemyState.AttackDelay); // يبقى في حالة انتظار
+                SetState(EnemyState.AttackDelay);
             }
-            // إذا اللاعب في مدى المطاردة فقط
             else if (distance <= detectionRange && verticalDistance <= verticalTolerance)
             {
-                Debug.Log("🎯 اللاعب ابتعد قليلاً، العودة للمطاردة");
                 canAttack = true;
                 SetState(EnemyState.Chase);
             }
-            // إذا اللاعب ابتعد تماماً
             else
             {
-                Debug.Log("🚶 اللاعب ابتعد، العودة للباترول");
                 canAttack = true;
                 SetState(EnemyState.Patrol);
             }
         }
         else
         {
-            Debug.Log("👤 لا يوجد لاعب، العودة للباترول");
             canAttack = true;
             SetState(EnemyState.Patrol);
         }
@@ -360,13 +367,11 @@ public class EnhancedEnemyState : MonoBehaviour
     {
         if (player != null && (currentState == EnemyState.Chase || currentState == EnemyState.Attack || currentState == EnemyState.AttackDelay))
         {
-            // اتجاه نحو اللاعب
             bool shouldFaceRight = player.position.x > transform.position.x;
             UpdateSpriteDirection(shouldFaceRight);
         }
         else if (currentState == EnemyState.Patrol)
         {
-            // اتجاه وفقاً للباترول
             UpdateSpriteDirection(movingRight);
         }
     }
@@ -387,7 +392,6 @@ public class EnhancedEnemyState : MonoBehaviour
 
     void UpdateAnimation()
     {
-        // لا تغيير إذا كان يهاجم أو في تأخير أو مصاب أو ميت
         if (currentState == EnemyState.Attack ||
             currentState == EnemyState.AttackDelay ||
             currentState == EnemyState.Hit ||
@@ -396,11 +400,13 @@ public class EnhancedEnemyState : MonoBehaviour
 
         if ((currentState == EnemyState.Chase || currentState == EnemyState.Patrol) && rb.linearVelocity.magnitude > 0.1f)
         {
-            animator.Play("RunEnemy");
+            if (animator != null)
+                animator.Play("RunEnemy");
         }
         else
         {
-            animator.Play("IdleEnemy");
+            if (animator != null)
+                animator.Play("IdleEnemy");
         }
     }
 
@@ -411,13 +417,11 @@ public class EnhancedEnemyState : MonoBehaviour
         Debug.Log($"🔄 {currentState} -> {newState}");
         currentState = newState;
 
-        // إعادة تعيين عند تغيير الحالة
         if (newState != EnemyState.Attack && newState != EnemyState.AttackDelay)
         {
             canAttack = true;
             isAttacking = false;
 
-            // إلغاء أي تأخير جاري
             if (attackDelayCoroutine != null)
             {
                 StopCoroutine(attackDelayCoroutine);
@@ -431,12 +435,12 @@ public class EnhancedEnemyState : MonoBehaviour
         if (currentState == EnemyState.Death) return;
 
         SetState(EnemyState.Hit);
-        animator.Play("HitEnemy");
+        if (animator != null)
+            animator.Play("HitEnemy");
 
         isAttacking = false;
         canAttack = true;
 
-        // إلغاء أي تأخير جاري
         if (attackDelayCoroutine != null)
         {
             StopCoroutine(attackDelayCoroutine);
@@ -472,22 +476,6 @@ public class EnhancedEnemyState : MonoBehaviour
         }
     }
 
-    public void Die()
-    {
-        SetState(EnemyState.Death);
-        animator.Play("DeathEnemy");
-        rb.linearVelocity = Vector2.zero;
-
-        // إلغاء أي تأخير جاري
-        if (attackDelayCoroutine != null)
-        {
-            StopCoroutine(attackDelayCoroutine);
-            attackDelayCoroutine = null;
-        }
-
-        Destroy(gameObject, 2f);
-    }
-
     void DebugCooldownStatus()
     {
         float timeSinceLastAttack = Time.time - lastAttackTime;
@@ -497,32 +485,18 @@ public class EnhancedEnemyState : MonoBehaviour
         Debug.Log($"آخر هجوم: منذ {timeSinceLastAttack:F1} ثانية");
         Debug.Log($"الكولداون المتبقي: {cooldownRemaining:F1} ثانية");
         Debug.Log($"يمكن الهجوم: {timeSinceLastAttack >= attackCooldown}");
-        Debug.Log($"طول الأنيميشن: {attackAnimationLength:F2} ثانية");
     }
 
-    // ============ GIZMOS للرسم والتحكم ============
-
+    // ============ GIZMOS ============
     void OnDrawGizmos()
     {
         if (!showGizmos) return;
 
-        // رسم مسار الباترول
         DrawPatrolGizmos();
-
-        // رسم مدى الكشف
         DrawDetectionGizmos();
-
-        // رسم مدى الهجوم
         DrawAttackGizmos();
-
-        // رسم منطقة التسامح الرأسي
         DrawVerticalToleranceGizmos();
-
-        // رسم اتجاه الحركة
         DrawMovementDirection();
-
-        // رسم حالة العدو والكولداون
-        DrawStateInfo();
     }
 
     void DrawPatrolGizmos()
@@ -530,15 +504,9 @@ public class EnhancedEnemyState : MonoBehaviour
         if (leftPatrolPoint != null && rightPatrolPoint != null)
         {
             Gizmos.color = patrolColor;
-
             Gizmos.DrawSphere(leftPatrolPoint.position, 0.2f);
             Gizmos.DrawSphere(rightPatrolPoint.position, 0.2f);
             Gizmos.DrawLine(leftPatrolPoint.position, rightPatrolPoint.position);
-
-#if UNITY_EDITOR
-            UnityEditor.Handles.Label(leftPatrolPoint.position + Vector3.up * 0.3f, "Left Point", GUI.skin.textField);
-            UnityEditor.Handles.Label(rightPatrolPoint.position + Vector3.up * 0.3f, "Right Point", GUI.skin.textField);
-#endif
         }
     }
 
@@ -546,24 +514,12 @@ public class EnhancedEnemyState : MonoBehaviour
     {
         Gizmos.color = detectionColor;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
-
-        if (player != null && Vector2.Distance(transform.position, player.position) <= detectionRange)
-        {
-            Gizmos.color = chaseColor;
-            Gizmos.DrawLine(transform.position, player.position);
-        }
     }
 
     void DrawAttackGizmos()
     {
         Gizmos.color = attackColor;
         Gizmos.DrawWireSphere(transform.position, attackRange);
-
-        if (player != null && Vector2.Distance(transform.position, player.position) <= attackRange)
-        {
-            Gizmos.color = new Color(1f, 0f, 0f, 0.3f);
-            Gizmos.DrawSphere(transform.position, attackRange);
-        }
     }
 
     void DrawVerticalToleranceGizmos()
@@ -571,11 +527,6 @@ public class EnhancedEnemyState : MonoBehaviour
         Gizmos.color = new Color(0f, 1f, 1f, 0.2f);
         Vector3 boxSize = new Vector3(attackRange * 2, verticalTolerance * 2, 0.1f);
         Gizmos.DrawWireCube(transform.position, boxSize);
-
-        Gizmos.color = Color.cyan;
-        Vector3 leftPoint = transform.position + Vector3.left * attackRange;
-        Vector3 rightPoint = transform.position + Vector3.right * attackRange;
-        Gizmos.DrawLine(leftPoint, rightPoint);
     }
 
     void DrawMovementDirection()
@@ -585,74 +536,6 @@ public class EnhancedEnemyState : MonoBehaviour
             Gizmos.color = movingRight ? Color.green : Color.yellow;
             Vector3 arrowEnd = transform.position + (movingRight ? Vector3.right : Vector3.left) * 1f;
             Gizmos.DrawLine(transform.position, arrowEnd);
-
-            Vector3 arrowHead = arrowEnd + (movingRight ? Vector3.left : Vector3.right) * 0.2f;
-            Gizmos.DrawLine(arrowEnd, arrowHead + Vector3.up * 0.1f);
-            Gizmos.DrawLine(arrowEnd, arrowHead + Vector3.down * 0.1f);
         }
-    }
-
-    void DrawStateInfo()
-    {
-#if UNITY_EDITOR
-        // حساب الوقت المتبقي للكولداون
-        float timeSinceLastAttack = Time.time - lastAttackTime;
-        float cooldownRemaining = Mathf.Max(0, attackCooldown - timeSinceLastAttack);
-        float cooldownPercent = Mathf.Clamp01(timeSinceLastAttack / attackCooldown);
-
-        // عرض حالة العدو
-        string stateText = $"State: {currentState}";
-
-        if (currentState == EnemyState.AttackDelay)
-        {
-            stateText += $"\nالتأخير: {betweenAttacksDelay:F1}s";
-        }
-
-        if (cooldownRemaining > 0)
-        {
-            stateText += $"\nالكولداون: {cooldownRemaining:F1}s";
-
-            // ⭐ رسم شريط الكولداون
-            DrawCooldownBar(cooldownPercent);
-        }
-        else
-        {
-            stateText += "\nReady For Attack ✓";
-        }
-
-        GUIStyle style = new GUIStyle();
-        style.normal.textColor = Color.white;
-        style.alignment = TextAnchor.MiddleCenter;
-        style.fontStyle = FontStyle.Bold;
-
-        Vector3 labelPosition = transform.position + Vector3.up * 2f;
-        UnityEditor.Handles.Label(labelPosition, stateText, style);
-
-        // دائرة صغيرة تشير للاتجاه
-        Gizmos.color = spriteRenderer != null && spriteRenderer.flipX ? Color.blue : Color.red;
-        Gizmos.DrawWireSphere(transform.position + Vector3.up * 1.5f, 0.1f);
-#endif
-    }
-
-    void DrawCooldownBar(float percent)
-    {
-#if UNITY_EDITOR
-        // رسم شريط تقدم الكولداون
-        Vector3 barStart = transform.position + Vector3.up * 1.8f + Vector3.left * 0.5f;
-        Vector3 barEnd = transform.position + Vector3.up * 1.8f + Vector3.right * 0.5f;
-
-        // خلفية الشريط (رمادية)
-        Gizmos.color = new Color(0.3f, 0.3f, 0.3f, 0.7f);
-        Gizmos.DrawLine(barStart, barEnd);
-
-        // الجزء المكتمل (خضراء)
-        Vector3 progressEnd = Vector3.Lerp(barStart, barEnd, percent);
-        Gizmos.color = Color.Lerp(Color.red, Color.green, percent);
-        Gizmos.DrawLine(barStart, progressEnd);
-
-        // حدود الشريط
-        Gizmos.color = Color.white;
-        Gizmos.DrawLine(barStart, barEnd);
-#endif
     }
 }

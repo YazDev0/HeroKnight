@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
 public class AttackHitbox : MonoBehaviour
@@ -14,7 +15,11 @@ public class AttackHitbox : MonoBehaviour
     [Header("Enemy Tag")]
     [SerializeField] private string enemyTag = "Enemy";
 
+    [Header("Hit Delay")]
+    [SerializeField] private float hitDelay = 0.05f; // ⏱️ تأخير الضربة
+
     private HashSet<GameObject> hitEnemies = new HashSet<GameObject>();
+    private Coroutine hitRoutine;
 
     private void Awake()
     {
@@ -24,20 +29,31 @@ public class AttackHitbox : MonoBehaviour
 
     private void OnEnable()
     {
-        ComboSystem.OnComboAttack += EnableHitbox;
+        ComboSystem.OnComboAttack += StartHitboxWithDelay;
         ComboSystem.OnComboEnd += DisableAllHitboxes;
     }
 
     private void OnDisable()
     {
-        ComboSystem.OnComboAttack -= EnableHitbox;
+        ComboSystem.OnComboAttack -= StartHitboxWithDelay;
         ComboSystem.OnComboEnd -= DisableAllHitboxes;
     }
 
-    private void EnableHitbox(int attackIndex)
+    // 🔹 يبدأ الضربة مع تأخير
+    private void StartHitboxWithDelay(int attackIndex)
+    {
+        if (hitRoutine != null)
+            StopCoroutine(hitRoutine);
+
+        hitRoutine = StartCoroutine(EnableHitboxAfterDelay(attackIndex));
+    }
+
+    private IEnumerator EnableHitboxAfterDelay(int attackIndex)
     {
         hitEnemies.Clear();
         DisableAllHitboxes();
+
+        yield return new WaitForSeconds(hitDelay);
 
         if (attackIndex == 1)
             attack1Hitbox.enabled = true;
@@ -57,14 +73,11 @@ public class AttackHitbox : MonoBehaviour
         if (!other.CompareTag(enemyTag)) return;
         if (hitEnemies.Contains(other.gameObject)) return;
 
-        // تحديد الضرر حسب أي بوليجون مفعل
         int damage = attack1Hitbox.enabled ? attack1Damage : attack2Damage;
-
-        // إرسال الضرر للعدو
         other.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
 
-        hitEnemies.Add(other.gameObject);
+        CameraShake.Instance?.Shake(); // 🎥 Camera Shake
 
-        Debug.Log("Enemy Hit: " + other.name + " | Damage: " + damage);
+        hitEnemies.Add(other.gameObject);
     }
 }
