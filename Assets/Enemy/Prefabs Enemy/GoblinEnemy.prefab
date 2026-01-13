@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 143877997068830726}
   - component: {fileID: 7892033271012933157}
   - component: {fileID: -2199741318185003782}
+  - component: {fileID: -9025943894197862402}
   m_Layer: 0
   m_Name: GoblinEnemy
   m_TagString: Enemy
@@ -154,7 +155,7 @@ MonoBehaviour:
   rightPatrolPoint: {fileID: 0}
   patrolSpeed: 2
   waitTimeAtEdge: 1
-  detectionRange: 20.4
+  detectionRange: 200
   attackRange: 1.68
   chaseSpeed: 3
   verticalTolerance: 0.39
@@ -270,6 +271,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   searchInterval: 200
+--- !u!114 &-9025943894197862402
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2668250481965059845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57cbe94e6fd001a4b926798845457ffb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTag: Enemy
 --- !u!1 &4760195070436570125
 GameObject:
   m_ObjectHideFlags: 0

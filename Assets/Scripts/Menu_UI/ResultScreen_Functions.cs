@@ -247,7 +247,7 @@ public class ResultScreen_Functions : MonoBehaviour
     public void Home()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene("Main Menu");
+        SceneManager.LoadScene("MainMenu");
     }
     
     public void Continue()
@@ -268,7 +268,7 @@ public class ResultScreen_Functions : MonoBehaviour
         else
         {
             Debug.Log("No more levels, returning to menu");
-            SceneManager.LoadScene("Main Menu");
+            SceneManager.LoadScene("MainMenu");
         }
     }
     

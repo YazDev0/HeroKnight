@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 1013760938012630983}
   - component: {fileID: 6615286130086975319}
   - component: {fileID: 7290662918348385323}
+  - component: {fileID: -2972117945159142471}
   m_Layer: 0
   m_Name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_0
   m_TagString: Enemy
@@ -199,13 +200,13 @@ MonoBehaviour:
   rightPatrolPoint: {fileID: 0}
   patrolSpeed: 2.86
   waitTimeAtEdge: 1
-  detectionRange: 30
+  detectionRange: 200
   attackRange: 2.3
   chaseSpeed: 3.71
   verticalTolerance: 1.16
-  attackDamage: 1
-  attackCooldown: 1.5
-  betweenAttacksDelay: 1.66
+  attackDamage: 20
+  attackCooldown: 1
+  betweenAttacksDelay: 1
   deathParticlePrefab: {fileID: 0}
   particleDestroyTime: 2
   deathSound: {fileID: 0}
@@ -267,6 +268,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   searchInterval: 200
+--- !u!114 &-2972117945159142471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1581061706925015748}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57cbe94e6fd001a4b926798845457ffb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTag: Enemy
 --- !u!1 &3799460147934204776
 GameObject:
   m_ObjectHideFlags: 0

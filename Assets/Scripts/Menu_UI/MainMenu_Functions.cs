@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu_Functions : MonoBehaviour
 {
-    public string startSceneName = "Level1";
+    public string startSceneName = "Levels";
 
     public void PlayScene()
     {
