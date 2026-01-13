@@ -20,7 +20,7 @@ public class PlayerMovementState : MonoBehaviour
 
 
     [SerializeField] private Animator animator;
-    [SerializeField] private Rigidbody2D rigidbody;
+    [SerializeField] private Rigidbody2D rb;
     private const string idleAnim = "Idle";
     private const string runAnim = "Run";
     private const string jumpAnim = "Jump";
@@ -37,15 +37,15 @@ public class PlayerMovementState : MonoBehaviour
 
     private void Update()
     {
-        if (transform.position.x == xPostLastFrame && rigidbody.linearVelocity.y == 0)
+        if (transform.position.x == xPostLastFrame && rb.linearVelocity.y == 0)
         {
             SetMoveState(MoveState.Idle);
         }
-        else if (transform.position.x != xPostLastFrame && rigidbody.linearVelocity.y == 0)
+        else if (transform.position.x != xPostLastFrame && rb.linearVelocity.y == 0)
         {
             SetMoveState(MoveState.Run);
         }
-        else if (rigidbody.linearVelocity.y < 0)
+        else if (rb.linearVelocity.y < 0)
         {
             SetMoveState(MoveState.Fall);
         }
