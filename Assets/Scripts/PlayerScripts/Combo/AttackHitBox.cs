@@ -3,10 +3,15 @@ using System.Collections.Generic;
 
 public class AttackHitbox : MonoBehaviour
 {
-    [Header("Hitboxes")]
+    [Header("Hitboxes (Polygon Colliders)")]
     [SerializeField] private PolygonCollider2D attack1Hitbox;
     [SerializeField] private PolygonCollider2D attack2Hitbox;
 
+    [Header("Damage")]
+    [SerializeField] private int attack1Damage = 1;
+    [SerializeField] private int attack2Damage = 2;
+
+    [Header("Enemy Tag")]
     [SerializeField] private string enemyTag = "Enemy";
 
     private HashSet<GameObject> hitEnemies = new HashSet<GameObject>();
@@ -40,7 +45,6 @@ public class AttackHitbox : MonoBehaviour
             attack2Hitbox.enabled = true;
     }
 
-    // 🔥 استدعاء من Animation Event
     public void DisableAllHitboxes()
     {
         attack1Hitbox.enabled = false;
@@ -53,11 +57,14 @@ public class AttackHitbox : MonoBehaviour
         if (!other.CompareTag(enemyTag)) return;
         if (hitEnemies.Contains(other.gameObject)) return;
 
-        int damage = 1;
+        // تحديد الضرر حسب أي بوليجون مفعل
+        int damage = attack1Hitbox.enabled ? attack1Damage : attack2Damage;
+
+        // إرسال الضرر للعدو
+        other.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
+
+        hitEnemies.Add(other.gameObject);
 
         Debug.Log("Enemy Hit: " + other.name + " | Damage: " + damage);
-
-        other.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
-        hitEnemies.Add(other.gameObject);
     }
 }
