@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
 public class AttackHitbox : MonoBehaviour
@@ -15,45 +14,25 @@ public class AttackHitbox : MonoBehaviour
     [Header("Enemy Tag")]
     [SerializeField] private string enemyTag = "Enemy";
 
-    [Header("Hit Delay")]
-    [SerializeField] private float hitDelay = 0.05f; // ⏱️ تأخير الضربة
-
     private HashSet<GameObject> hitEnemies = new HashSet<GameObject>();
-    private Coroutine hitRoutine;
-
-    private void Awake()
-    {
-        attack1Hitbox.enabled = false;
-        attack2Hitbox.enabled = false;
-    }
 
     private void OnEnable()
     {
-        ComboSystem.OnComboAttack += StartHitboxWithDelay;
+        ComboSystem.OnAttackEvent += EnableHitboxForAttack;
         ComboSystem.OnComboEnd += DisableAllHitboxes;
     }
 
     private void OnDisable()
     {
-        ComboSystem.OnComboAttack -= StartHitboxWithDelay;
+        ComboSystem.OnAttackEvent -= EnableHitboxForAttack;
         ComboSystem.OnComboEnd -= DisableAllHitboxes;
     }
 
-    // 🔹 يبدأ الضربة مع تأخير
-    private void StartHitboxWithDelay(int attackIndex)
-    {
-        if (hitRoutine != null)
-            StopCoroutine(hitRoutine);
-
-        hitRoutine = StartCoroutine(EnableHitboxAfterDelay(attackIndex));
-    }
-
-    private IEnumerator EnableHitboxAfterDelay(int attackIndex)
+    // ✅ يتم تفعيل الهيتبوكس عند Animation Event
+    private void EnableHitboxForAttack(int attackIndex)
     {
         hitEnemies.Clear();
         DisableAllHitboxes();
-
-        yield return new WaitForSeconds(hitDelay);
 
         if (attackIndex == 1)
             attack1Hitbox.enabled = true;
@@ -76,8 +55,10 @@ public class AttackHitbox : MonoBehaviour
         int damage = attack1Hitbox.enabled ? attack1Damage : attack2Damage;
         other.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
 
-        CameraShake.Instance?.Shake(); // 🎥 Camera Shake
+        // 🎥 Camera Shake (إذا موجود سكربت CameraShake)
+        CameraShake.Instance?.Shake();
 
         hitEnemies.Add(other.gameObject);
+        Debug.Log($"Enemy Hit: {other.name} | Damage: {damage}");
     }
 }

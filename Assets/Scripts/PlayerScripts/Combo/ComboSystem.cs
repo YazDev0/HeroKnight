@@ -1,11 +1,12 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System;
 using System.Collections;
 
 public class ComboSystem : MonoBehaviour
 {
-    public static event Action<int> OnComboAttack;
-    public static event Action OnComboEnd;
+    public static event Action<int> OnComboAttack;   // حدث لتشغيل انيميشن الهجوم
+    public static event Action OnComboEnd;          // حدث لنهاية الكومبو
+    public static event Action<int> OnAttackEvent;  // ✅ حدث تنفيذ الهجوم فعليًا
 
     [Header("Combo Settings")]
     [SerializeField] private int maxCombo = 2;
@@ -19,7 +20,7 @@ public class ComboSystem : MonoBehaviour
     {
         if (isAttacking)
         {
-            inputBuffered = true; // ���� ������
+            inputBuffered = true; // نخزن الضغطة
             return;
         }
 
@@ -29,7 +30,6 @@ public class ComboSystem : MonoBehaviour
     private void StartNextAttack()
     {
         currentComboIndex++;
-
         if (currentComboIndex > maxCombo)
             currentComboIndex = 1;
 
@@ -42,8 +42,10 @@ public class ComboSystem : MonoBehaviour
 
         yield return new WaitForSeconds(attackDelay);
 
+        // 🔹 تشغيل الانيميشن
         OnComboAttack?.Invoke(attackIndex);
 
+        // ✅ تنتظر Animation Event لتنفيذ الضربة
         float attackDuration = GetAttackDuration(attackIndex);
         yield return new WaitForSeconds(attackDuration);
 
@@ -63,7 +65,13 @@ public class ComboSystem : MonoBehaviour
         return 0.35f;
     }
 
-    // Animation Event (��� ���� ���)
+    // Animation Event: عند الوقت اللي تبغى تنفيذ الضربة فيه
+    public void AttackEvent()
+    {
+        OnAttackEvent?.Invoke(currentComboIndex);
+    }
+
+    // Animation Event (آخر ضربة فقط)
     public void EndComboEvent()
     {
         currentComboIndex = 0;

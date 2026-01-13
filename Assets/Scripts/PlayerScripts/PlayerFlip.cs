@@ -2,13 +2,21 @@ using UnityEngine;
 
 public class PlayerCollisionSetup : MonoBehaviour
 {
-    [Header("Layers")]
-    [SerializeField] private int playerLayer = 6; // ÑŞã Layer Player
-    [SerializeField] private int enemyLayer = 7;  // ÑŞã Layer Enemy
+    [Header("Tag")]
+    [SerializeField] private string enemyTag = "Enemy"; // ÊÇŞ ÇáÃÚÏÇÁ
 
     private void Awake()
     {
-        // ãäÚ ÇáÊÕÇÏã Èíä ÇááÇÚÈ æÇáÚÏæ
-        Physics2D.IgnoreLayerCollision(playerLayer, enemyLayer, true);
+        Collider2D playerCollider = GetComponent<Collider2D>();
+
+        // ÊÌÇåá ÇáÊÕÇÏã ãÚ ßá ÇáÃÚÏÇÁ İí ÇáãÔåÏ
+        foreach (GameObject enemy in GameObject.FindGameObjectsWithTag(enemyTag))
+        {
+            Collider2D enemyCollider = enemy.GetComponent<Collider2D>();
+            if (enemyCollider != null)
+            {
+                Physics2D.IgnoreCollision(playerCollider, enemyCollider, true);
+            }
+        }
     }
 }
