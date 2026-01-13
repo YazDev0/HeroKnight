@@ -2924,11 +2924,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &858361039 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7141290065916800165, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
-  m_PrefabInstance: {fileID: 243151075736555643}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &936258793
 GameObject:
   m_ObjectHideFlags: 0
@@ -5229,6 +5224,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 908399096964695514, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
   m_PrefabInstance: {fileID: 243151075736555643}
   m_PrefabAsset: {fileID: 0}
+--- !u!60 &1869349934 stripped
+PolygonCollider2D:
+  m_CorrespondingSourceObject: {fileID: 2640474649649556463, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+  m_PrefabInstance: {fileID: 243151075736555643}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1914379809
 GameObject:
   m_ObjectHideFlags: 0
@@ -5790,6 +5790,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3311793807265991961, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+      propertyPath: maxCombo
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3311793807265991961, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
       propertyPath: attackDelay
       value: 0.05
       objectReference: {fileID: 0}
@@ -5824,7 +5828,7 @@ PrefabInstance:
     - target: {fileID: 3682993070149201497, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
       propertyPath: OnAttack.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 858361039}
+      objectReference: {fileID: 0}
     - target: {fileID: 3682993070149201497, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
       propertyPath: OnAttack.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -5858,6 +5862,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 243151075736555676}
     - target: {fileID: 4093786213724609433, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+      propertyPath: attack2Damage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4093786213724609433, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
+      propertyPath: attack2Hitbox
+      value: 
+      objectReference: {fileID: 1869349934}
+    - target: {fileID: 4093786213724609433, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
       propertyPath: hitEffectPrefab
       value: 
       objectReference: {fileID: 936532600}
@@ -5887,7 +5899,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1292306465294130901, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7141290065916800165, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5376022875730634505, guid: 15f44def57a7f2a4791acb70bab654be, type: 3}
