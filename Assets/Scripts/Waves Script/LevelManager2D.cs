@@ -41,13 +41,16 @@ public class EnemyWaveManager : MonoBehaviour
     public int currentWave = 0;
     public bool autoStart = true;
     public float timeBetweenWaves = 3f;
+    public bool showWinPanelOnComplete = true; // ⭐ إضافة: عرض بانل الفوز
 
     [Header("🔗 References")]
     public Transform player; // Player reference
     public EnemySpawnTracker spawnTracker; // Tracker script
+    public ResultScreen_Functions resultPanel; // ⭐ إضافة: رابط لبانل النتائج
 
     private List<GameObject> activeEnemies = new List<GameObject>();
     private bool isWaveActive = false;
+    private bool allWavesCompleted = false;
 
     void Start()
     {
@@ -56,6 +59,14 @@ public class EnemyWaveManager : MonoBehaviour
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
             if (playerObj != null) player = playerObj.transform;
+        }
+
+        // Find result panel if not assigned
+        if (resultPanel == null)
+        {
+            resultPanel = FindObjectOfType<ResultScreen_Functions>();
+            if (resultPanel != null)
+                Debug.Log($"✅ Found result panel: {resultPanel.gameObject.name}");
         }
 
         // Create tracker if not assigned
@@ -82,6 +93,13 @@ public class EnemyWaveManager : MonoBehaviour
         if (waveIndex >= enemyWaves.Count)
         {
             Debug.Log("🎉 All waves completed!");
+
+            // ⭐⭐ استدعاء بانل الفوز عند اكتمال كل الموجات ⭐⭐
+            if (showWinPanelOnComplete && !allWavesCompleted)
+            {
+                allWavesCompleted = true;
+                ShowWinPanel();
+            }
             return;
         }
 
@@ -135,14 +153,7 @@ public class EnemyWaveManager : MonoBehaviour
             Debug.Log($"⚡ Configured enemy for wave: {wave.waveName}");
         }
 
-        // 2. Modify AttackPointController component (if exists)
-        AttackPointController attackPoint = enemy.GetComponentInChildren<AttackPointController>();
-        if (attackPoint != null)
-        {
-            // Can modify attack settings here
-        }
-
-        // 3. Add tracking script to enemy
+        // 2. Add tracking script to enemy
         EnemyWaveLink waveLink = enemy.AddComponent<EnemyWaveLink>();
         waveLink.SetWaveManager(this);
     }
@@ -176,8 +187,48 @@ public class EnemyWaveManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("🏆 You won! All waves completed");
+            // ⭐⭐ اكتملت كل الموجات - عرض بانل الفوز ⭐⭐
+            if (showWinPanelOnComplete)
+            {
+                Debug.Log("🏆 All waves completed! Showing win panel...");
+                ShowWinPanel();
+            }
+            else
+            {
+                Debug.Log("🏆 You won! All waves completed");
+            }
         }
+    }
+
+    // ⭐⭐ دالة لعرض بانل الفوز ⭐⭐
+    void ShowWinPanel()
+    {
+        if (resultPanel != null)
+        {
+            Debug.Log("🎊 Calling result panel to show victory screen");
+
+            // استدعاء دالة ShowResultScreen في ResultPanel
+            resultPanel.ShowResultScreen();
+
+            // إيقاف اللعبة
+            Time.timeScale = 0;
+        }
+        else
+        {
+            Debug.LogError("❌ Result panel reference is missing!");
+
+            // بديل: إنشاء بانل فوز بسيط
+            CreateSimpleWinPanel();
+        }
+    }
+
+    // بديل إذا مافيه ResultPanel
+    void CreateSimpleWinPanel()
+    {
+        Debug.Log("⭐ Creating simple win message");
+
+        // يمكنك هنا إنشاء UI بسيط أو عرض رسالة في الكونسول
+        // أو تحميل مشهد الفوز
     }
 
     void StartNextWave()
@@ -232,6 +283,13 @@ public class EnemyWaveManager : MonoBehaviour
         StartWave(currentWave);
     }
 
+    // ⭐⭐ اختبار: عرض بانل الفوز يدوياً ⭐⭐
+    [ContextMenu("Test Win Panel")]
+    public void TestWinPanel()
+    {
+        ShowWinPanel();
+    }
+
     void OnGUI()
     {
         // Display wave info for testing
@@ -244,7 +302,11 @@ public class EnemyWaveManager : MonoBehaviour
             string waveInfo = $"Wave: {currentWave + 1}/{enemyWaves.Count}\n";
             waveInfo += $"Remaining Enemies: {activeEnemies.Count}\n";
 
-            if (currentWave < enemyWaves.Count)
+            if (allWavesCompleted)
+            {
+                waveInfo += "🏆 ALL WAVES COMPLETED!";
+            }
+            else if (currentWave < enemyWaves.Count)
             {
                 waveInfo += $"Wave Name: {enemyWaves[currentWave].waveName}";
             }
