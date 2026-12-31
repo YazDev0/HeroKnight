@@ -1,34 +1,33 @@
 using UnityEngine;
 
+[RequireComponent(typeof(ComboSystem))]
 public class ComboListener : MonoBehaviour
 {
     [SerializeField] private PlayerMovementState movementState;
+    private ComboSystem combo;
+
+    private void Awake()
+    {
+        combo = GetComponent<ComboSystem>();
+        if (!movementState) movementState = GetComponent<PlayerMovementState>();
+    }
 
     private void OnEnable()
     {
-        ComboSystem.OnComboAttack += PlayAttack;
-        ComboSystem.OnComboEnd += EndCombo;
+        combo.OnComboAttack += PlayAttack;
+        combo.OnComboEnd += movementState.ResumeLocomotion;
     }
 
     private void OnDisable()
     {
-        ComboSystem.OnComboAttack -= PlayAttack;
-        ComboSystem.OnComboEnd -= EndCombo;
+        combo.OnComboAttack -= PlayAttack;
+        combo.OnComboEnd -= movementState.ResumeLocomotion;
     }
 
     private void PlayAttack(int index)
     {
-        movementState.enabled = false;
-
-        if (index == 1)
-            movementState.SetMoveState(PlayerMovementState.MoveState.Attack1);
-        else if (index == 2)
-            movementState.SetMoveState(PlayerMovementState.MoveState.Attack2);
-    }
-
-    private void EndCombo()
-    {
-        movementState.enabled = true;
-        movementState.SetMoveState(PlayerMovementState.MoveState.Idle);
+        movementState.SetMoveState(index == 1
+            ? PlayerMovementState.MoveState.Attack1
+            : PlayerMovementState.MoveState.Attack2);
     }
 }

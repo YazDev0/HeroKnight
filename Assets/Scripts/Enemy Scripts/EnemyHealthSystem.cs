@@ -2,51 +2,45 @@ using UnityEngine;
 
 public class EnemyHealthSystem : MonoBehaviour
 {
-    [SerializeField] private int maxHealth = 3;
-    private int currentHealth;
-
+    [SerializeField, Min(1)] private int maxHealth = 3;
     [SerializeField] private EnhancedEnemyState enemyState;
     [SerializeField] private GameObject healthBar;
+    public int CurrentHealth { get; private set; }
+    public bool IsDead => CurrentHealth <= 0 || (enemyState &&
+        enemyState.currentState == EnhancedEnemyState.EnemyState.Death);
 
-    void Start()
+    private void Awake()
     {
-        currentHealth = maxHealth;
-        if (enemyState == null) enemyState = GetComponent<EnhancedEnemyState>();
+        if (!enemyState) enemyState = GetComponent<EnhancedEnemyState>();
+        SetStartingHealth(1f);
+    }
+
+    public void SetStartingHealth(float multiplier)
+    {
+        maxHealth = Mathf.Max(1, Mathf.RoundToInt(maxHealth * Mathf.Max(1f, multiplier)));
+        CurrentHealth = maxHealth;
+        UpdateHealthBar();
     }
 
     public void TakeDamage(int amount)
     {
-        if (enemyState.currentState == EnhancedEnemyState.EnemyState.Death) return;
-
-        currentHealth -= amount;
-
-        if (enemyState != null)
-            enemyState.TakeHit();
-
+        if (amount <= 0 || IsDead) return;
+        CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
         UpdateHealthBar();
 
-        Debug.Log($"{gameObject.name} took {amount} damage. Health: {currentHealth}/{maxHealth}");
-
-        if (currentHealth <= 0)
+        if (CurrentHealth > 0)
         {
-            Die();
+            if (enemyState) enemyState.TakeHit();
         }
+        else if (enemyState) enemyState.Die();
+        else Destroy(gameObject);
     }
 
-    void UpdateHealthBar()
+    private void UpdateHealthBar()
     {
-        if (healthBar != null)
-        {
-            float healthPercent = (float)currentHealth / maxHealth;
-            healthBar.transform.localScale = new Vector3(healthPercent, 1, 1);
-        }
-    }
-
-    void Die()
-    {
-        if (enemyState != null)
-            enemyState.Die();
-        else
-            Destroy(gameObject);
+        if (!healthBar) return;
+        Vector3 scale = healthBar.transform.localScale;
+        scale.x = (float)CurrentHealth / maxHealth;
+        healthBar.transform.localScale = scale;
     }
 }

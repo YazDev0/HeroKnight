@@ -8,7 +8,7 @@ public class PlayerAttack : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.J))
+        if (Time.timeScale > 0 && Input.GetKeyDown(KeyCode.J))
         {
             comboSystem.RegisterAttackInput();
             OnAttack?.Invoke();

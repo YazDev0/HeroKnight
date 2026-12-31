@@ -14,12 +14,11 @@ GameObject:
   - component: {fileID: 70834202945914929}
   - component: {fileID: 8277644965831240283}
   - component: {fileID: 628021956162905091}
-  - component: {fileID: 4251308763124658941}
   - component: {fileID: 143877997068830726}
   - component: {fileID: 7892033271012933157}
   - component: {fileID: -2199741318185003782}
   - component: {fileID: -9025943894197862402}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GoblinEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -183,18 +182,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ab1a49e1daf68045975bfaf45ce76fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4251308763124658941
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2668250481965059845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23245e7eb89f85140a34865400746b34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!50 &143877997068830726
 Rigidbody2D:
   serializedVersion: 5
@@ -270,7 +257,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94ae2dbd4dbed82498b789590131ee38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  searchInterval: 200
+  searchInterval: 0.5
 --- !u!114 &-9025943894197862402
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -283,7 +270,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57cbe94e6fd001a4b926798845457ffb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyTag: Enemy
 --- !u!1 &4760195070436570125
 GameObject:
   m_ObjectHideFlags: 0

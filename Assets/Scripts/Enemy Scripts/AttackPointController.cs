@@ -45,25 +45,11 @@ public class AttackPointController : MonoBehaviour
         transform.localPosition = newPosition;
     }
 
-    // دالة لتطبيق الضرر (تستدعى من حدث الأنيميشن)
+    // Legacy event hook. Damage and duplicate protection belong to the enemy.
     public void ApplyDamage()
     {
-        Debug.Log("🔪 تطبيق الضرر من AttackPoint");
-
-        // الكشف عن اللاعب في نطاق الهجوم
-        Collider2D[] hitPlayers = Physics2D.OverlapCircleAll(transform.position, attackRadius);
-
-        foreach (Collider2D player in hitPlayers)
-        {
-            if (player.CompareTag("Player"))
-            {
-                if (player.TryGetComponent<PlayerHealth>(out var health))
-                {
-                    health.TakeDamage(10);
-                    Debug.Log("أصاب اللاعب!");
-                }
-            }
-        }
+        if (enemy && enemy.TryGetComponent<EnhancedEnemyState>(out var state))
+            state.OnAttackHit();
     }
 
     void OnDrawGizmos()

@@ -1,0 +1,4 @@
+{
+    "name": "HeroKnight.PlayMode",
+    "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -177,10 +177,9 @@ GameObject:
   - component: {fileID: 4212231906875063873}
   - component: {fileID: 8768840427553988555}
   - component: {fileID: 4921359437725808683}
-  - component: {fileID: 8720968459230727351}
   - component: {fileID: 4632479657363108595}
   - component: {fileID: 4385603620433213192}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: SkeletonEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -408,18 +407,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ab1a49e1daf68045975bfaf45ce76fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &8720968459230727351
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6462103282881041858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23245e7eb89f85140a34865400746b34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &4632479657363108595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -432,7 +419,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94ae2dbd4dbed82498b789590131ee38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  searchInterval: 200
+  searchInterval: 0.5
 --- !u!114 &4385603620433213192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,4 +432,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57cbe94e6fd001a4b926798845457ffb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyTag: Enemy

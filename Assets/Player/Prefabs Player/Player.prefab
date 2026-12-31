@@ -40,7 +40,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 908399096964695514}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -79,22 +79,13 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.4621539, y: 1.0642703}
-      - {x: 0.9699888, y: 1.2388568}
-      - {x: 0.4950294, y: 1.1927359}
-      - {x: -0.09393644, y: 0.9927952}
-      - {x: -0.5134587, y: 0.52965045}
-      - {x: -0.6563654, y: -0.009511709}
-      - {x: -0.5599294, y: -0.39349914}
-      - {x: -0.35756636, y: -0.72345734}
-      - {x: 0.2316643, y: -1.0821675}
-      - {x: 0.9734554, y: -1.1591461}
-      - {x: 1.551054, y: -0.9332986}
-      - {x: 0.80235577, y: -1.0972142}
-      - {x: 0.16150522, y: -0.87967}
-      - {x: -0.17269135, y: -0.22654986}
-      - {x: 0.21823037, y: 0.37998652}
-      - {x: 0.9510565, y: 0.4536261}
+    - - {x: 0.44, y: 0.76}
+      - {x: -0.55, y: 0.94}
+      - {x: -1.16, y: 0.56}
+      - {x: -1.4, y: 0.04}
+      - {x: -1.23, y: -0.55}
+      - {x: -0.56, y: -0.87}
+      - {x: 0.44, y: -0.64}
   m_UseDelaunayMesh: 0
 --- !u!114 &6036345978031827337
 MonoBehaviour:
@@ -277,7 +268,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 5
   spriteRenderer: {fileID: 2364731970316040206}
-  _animator: {fileID: 7518477549223519878}
 --- !u!114 &8173398435206344355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,7 +283,6 @@ MonoBehaviour:
   playerMovementState: {fileID: 2464279047121222896}
   rigidbody: {fileID: 439837646127525305}
   jumpForce: 8
-  spriteRenderer: {fileID: 2364731970316040206}
   doubleJumpForce: 8
 --- !u!114 &2464279047121222896
 MonoBehaviour:
@@ -308,7 +297,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 7518477549223519878}
-  rigidbody: {fileID: 439837646127525305}
+  rb: {fileID: 439837646127525305}
 --- !u!114 &3682993070149201497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,7 +324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxCombo: 2
-  attackDelay: 0.05
+  followUpWindow: 0.15
 --- !u!114 &2041145745577458632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -363,7 +352,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   attack1Hitbox: {fileID: 2640474649649556463}
   attack2Hitbox: {fileID: 3661773635017941827}
-  enemyTag: Enemy
+  attack1Damage: 1
+  attack2Damage: 2
 --- !u!114 &2267739681407985381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -519,7 +509,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7141290065916800165}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -558,21 +548,13 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.6712728, y: 1.2551372}
-      - {x: 2.6672254, y: 1.1285405}
-      - {x: 1.3556118, y: 1.5762768}
-      - {x: 0.7681803, y: 1.5783594}
-      - {x: -0.22247744, y: 1.4587567}
-      - {x: -0.8315258, y: 1.1332617}
-      - {x: -1.2204337, y: 0.8028002}
-      - {x: -1.6525578, y: 0.31184077}
-      - {x: -1.7650003, y: -0.0882138}
-      - {x: -1.7221084, y: -0.8999686}
-      - {x: -1.2412853, y: -1.5750407}
-      - {x: 0.13525832, y: -0.7126123}
-      - {x: 0.05225563, y: -0.2586851}
-      - {x: 0.21823037, y: 0.37998652}
-      - {x: 0.7261114, y: 1.0641956}
+    - - {x: 0.44, y: 0.94}
+      - {x: -0.8, y: 1.12}
+      - {x: -1.48, y: 0.7}
+      - {x: -1.76, y: -0.07}
+      - {x: -1.48, y: -0.86}
+      - {x: -0.62, y: -1.09}
+      - {x: 0.44, y: -0.72}
   m_UseDelaunayMesh: 0
 --- !u!114 &1044933675215397534
 MonoBehaviour:

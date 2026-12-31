@@ -1,50 +1,28 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
-
-    [SerializeField ]private float speed = 5f;
+    [SerializeField] private float speed = 5f;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] private Animator _animator;
-    private float xPosLastFrame;
-    private Vector2 movement;
+    private Rigidbody2D body;
+    private float horizontal;
 
-    private void Start()
+    private void Awake()
     {
-     spriteRenderer = GetComponent<SpriteRenderer>();
+        body = GetComponent<Rigidbody2D>();
+        if (!spriteRenderer) spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-
-
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        HandleMovement();
-        FlipCharcterX();
+        if (Time.timeScale <= 0) return;
+        horizontal = Input.GetAxisRaw("Horizontal");
+        if (horizontal != 0) spriteRenderer.flipX = horizontal < 0;
     }
 
-    private void HandleMovement()
+    private void FixedUpdate()
     {
-        float input = Input.GetAxisRaw("Horizontal");
-        movement.x = input * speed * Time.deltaTime;
-        transform.Translate(movement);
-     
-
-
-    }
-
-    private void FlipCharcterX()
-    {
-        if (transform.position.x > xPosLastFrame)
-        {
-            spriteRenderer.flipX = false;
-        }
-        else if (transform.position.x < xPosLastFrame)
-        {
-            spriteRenderer.flipX = true;
-        }
-        xPosLastFrame = transform.position.x;
+        body.linearVelocity = new Vector2(horizontal * speed, body.linearVelocity.y);
     }
 }

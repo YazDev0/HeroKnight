@@ -49,7 +49,7 @@ GameObject:
   - component: {fileID: -6653921313958773569}
   - component: {fileID: 7738539758674677523}
   - component: {fileID: 927108199814334}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: A-front-facing-8-bit-pixel-art-sprite-of-a-Fire-Kn-256px-36 (1)_0 (1)
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94ae2dbd4dbed82498b789590131ee38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  searchInterval: 200
+  searchInterval: 0.5
 --- !u!114 &7738539758674677523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -290,7 +290,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57cbe94e6fd001a4b926798845457ffb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyTag: Enemy
 --- !u!95 &927108199814334
 Animator:
   serializedVersion: 7

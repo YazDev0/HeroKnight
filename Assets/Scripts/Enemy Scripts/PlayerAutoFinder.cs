@@ -1,63 +1,21 @@
-﻿using UnityEngine;
+using UnityEngine;
 
+[RequireComponent(typeof(EnhancedEnemyState))]
 public class PlayerAutoFinder : MonoBehaviour
 {
-    [Header("Search Settings")]
-    public float searchInterval = 0.5f;
+    [Min(0.1f)] public float searchInterval = 0.5f;
+    private EnhancedEnemyState state;
 
-    private EnhancedEnemyState enemyState;
-    private Transform playerTransform;
-
-    void Start()
+    private void Start()
     {
-        enemyState = GetComponent<EnhancedEnemyState>();
-
-        if (enemyState == null)
-        {
-            Debug.LogError("EnhancedEnemyState not found!");
-            return;
-        }
-
-        // ابدأ البحث عن اللاعب
-        StartCoroutine(FindPlayerRoutine());
+        state = GetComponent<EnhancedEnemyState>();
+        InvokeRepeating(nameof(FindPlayer), 0, Mathf.Max(0.1f, searchInterval));
     }
 
-    System.Collections.IEnumerator FindPlayerRoutine()
+    private void FindPlayer()
     {
-        while (true)
-        {
-            FindPlayer();
-            yield return new WaitForSeconds(searchInterval);
-        }
-    }
-
-    void FindPlayer()
-    {
-        if (playerTransform == null)
-        {
-            // البحث بالـTag (الأفضل)
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-
-            if (playerObj != null)
-            {
-                playerTransform = playerObj.transform;
-
-                // تمرير اللاعب للـEnhancedEnemyState
-                if (enemyState != null)
-                {
-                    // استخدام Reflection لتعيين player
-                    System.Reflection.FieldInfo playerField =
-                        typeof(EnhancedEnemyState).GetField("player",
-                            System.Reflection.BindingFlags.NonPublic |
-                            System.Reflection.BindingFlags.Instance);
-
-                    if (playerField != null)
-                    {
-                        playerField.SetValue(enemyState, playerTransform);
-                        Debug.Log($"✅ Player found and assigned to {gameObject.name}");
-                    }
-                }
-            }
-        }
+        if (state.HasPlayer || state.currentState == EnhancedEnemyState.EnemyState.Death) return;
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player) state.SetPlayer(player.transform);
     }
 }

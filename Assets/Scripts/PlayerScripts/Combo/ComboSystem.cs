@@ -1,82 +1,86 @@
-﻿using UnityEngine;
 using System;
-using System.Collections;
+using UnityEngine;
 
 public class ComboSystem : MonoBehaviour
 {
-    public static event Action<int> OnComboAttack;   // حدث لتشغيل انيميشن الهجوم
-    public static event Action OnComboEnd;          // حدث لنهاية الكومبو
-    public static event Action<int> OnAttackEvent;  // ✅ حدث تنفيذ الهجوم فعليًا
+    public event Action<int> OnComboAttack;
+    public event Action OnComboEnd;
+    public event Action<int> OnAttackEvent;
+    public event Action OnSwingEnd;
 
-    [Header("Combo Settings")]
-    [SerializeField] private int maxCombo = 2;
-    [SerializeField] private float attackDelay = 0.05f;
+    [SerializeField, Range(1, 2)] private int maxCombo = 2;
+    [SerializeField, Min(0)] private float followUpWindow = 0.15f;
 
-    private int currentComboIndex = 0;
-    private bool isAttacking = false;
-    private bool inputBuffered = false;
+    private int swing;
+    private bool buffered;
+    private bool struck;
+    private float followUpUntil = -1f;
+    private float timeout;
+
+    public bool IsAttacking => swing != 0;
 
     public void RegisterAttackInput()
     {
-        if (isAttacking)
+        if (!isActiveAndEnabled || Time.timeScale <= 0) return;
+        if (IsAttacking)
         {
-            inputBuffered = true; // نخزن الضغطة
+            // Keep one press, even when the player taps repeatedly.
+            buffered = true;
             return;
         }
 
-        StartNextAttack();
+        StartSwing(maxCombo > 1 && Time.time <= followUpUntil ? 2 : 1);
     }
 
-    private void StartNextAttack()
+    private void StartSwing(int index)
     {
-        currentComboIndex++;
-        if (currentComboIndex > maxCombo)
-            currentComboIndex = 1;
-
-        StartCoroutine(TriggerAttack(currentComboIndex));
+        swing = index;
+        buffered = struck = false;
+        followUpUntil = -1f;
+        timeout = Time.time + 1f;
+        OnComboAttack?.Invoke(swing);
     }
 
-    private IEnumerator TriggerAttack(int attackIndex)
-    {
-        isAttacking = true;
-
-        yield return new WaitForSeconds(attackDelay);
-
-        // 🔹 تشغيل الانيميشن
-        OnComboAttack?.Invoke(attackIndex);
-
-        // ✅ تنتظر Animation Event لتنفيذ الضربة
-        float attackDuration = GetAttackDuration(attackIndex);
-        yield return new WaitForSeconds(attackDuration);
-
-        isAttacking = false;
-
-        if (inputBuffered)
-        {
-            inputBuffered = false;
-            StartNextAttack();
-        }
-    }
-
-    private float GetAttackDuration(int attackIndex)
-    {
-        if (attackIndex == 1) return 0.35f;
-        if (attackIndex == 2) return 0.4f;
-        return 0.35f;
-    }
-
-    // Animation Event: عند الوقت اللي تبغى تنفيذ الضربة فيه
+    // Called by both clips, at sword contact and at the recovery frame.
     public void AttackEvent()
     {
-        OnAttackEvent?.Invoke(currentComboIndex);
+        if (!IsAttacking || struck || Time.timeScale <= 0) return;
+        struck = true;
+        OnAttackEvent?.Invoke(swing);
     }
 
-    // Animation Event (آخر ضربة فقط)
     public void EndComboEvent()
     {
-        currentComboIndex = 0;
-        isAttacking = false;
-        inputBuffered = false;
+        if (!IsAttacking) return;
+
+        OnSwingEnd?.Invoke();
+        bool canChain = swing == 1 && maxCombo > 1;
+        if (buffered)
+        {
+            StartSwing(canChain ? 2 : 1);
+            return;
+        }
+
+        swing = 0;
+        followUpUntil = canChain ? Time.time + followUpWindow : -1f;
+        OnComboEnd?.Invoke();
+    }
+
+    private void Update()
+    {
+        // An interrupted or replaced animation may never send its end event.
+        if (IsAttacking && Time.time >= timeout) CancelCombo();
+    }
+
+    private void OnDisable() => CancelCombo();
+
+    private void CancelCombo()
+    {
+        followUpUntil = -1f;
+        buffered = struck = false;
+        if (!IsAttacking) return;
+        swing = 0;
+        OnSwingEnd?.Invoke();
         OnComboEnd?.Invoke();
     }
 }

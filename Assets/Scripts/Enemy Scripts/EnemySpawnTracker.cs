@@ -1,50 +1,23 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
+// The manager owns the only live set. A disabled enemy is still alive.
 public class EnemySpawnTracker : MonoBehaviour
 {
-    private EnemyWaveManager waveManager;
-    private List<GameObject> trackedEnemies = new List<GameObject>();
+    private readonly HashSet<GameObject> enemies = new HashSet<GameObject>();
+    public int Count => enemies.Count;
+    public void TrackEnemy(GameObject enemy) => enemies.Add(enemy);
+    public bool UntrackEnemy(GameObject enemy) => enemies.Remove(enemy);
+    public void RemoveDestroyed() => enemies.RemoveWhere(enemy => !enemy);
 
-    public void Initialize(EnemyWaveManager manager)
+    public void ClearWave()
     {
-        waveManager = manager;
-    }
-
-    public void TrackEnemy(GameObject enemy)
-    {
-        if (!trackedEnemies.Contains(enemy))
+        foreach (var enemy in enemies)
         {
-            trackedEnemies.Add(enemy);
+            if (!enemy) continue;
+            enemy.SetActive(false);
+            Destroy(enemy);
         }
-    }
-
-    public void UntrackEnemy(GameObject enemy)
-    {
-        if (trackedEnemies.Contains(enemy))
-        {
-            trackedEnemies.Remove(enemy);
-
-            if (waveManager != null)
-            {
-                waveManager.OnEnemyDeath(enemy);
-            }
-        }
-    }
-
-    void Update()
-    {
-        // ÊäÙíÝ ÇáÃÚÏÇÁ ÇáãÏãÑÉ ãä ÇáÞÇÆãÉ
-        for (int i = trackedEnemies.Count - 1; i >= 0; i--)
-        {
-            if (trackedEnemies[i] == null)
-            {
-                if (waveManager != null)
-                {
-                    waveManager.OnEnemyDeath(trackedEnemies[i]);
-                }
-                trackedEnemies.RemoveAt(i);
-            }
-        }
+        enemies.Clear();
     }
 }

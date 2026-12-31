@@ -1,171 +1,91 @@
-﻿using UnityEngine;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine.Events; // ⭐ إضافة
 
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Health Settings")]
-    [SerializeField] private int maxHealth = 5;
-    private int currentHealth;
-
-    [Header("UI")]
+    [SerializeField, Min(1)] private int maxHealth = 5;
+    [SerializeField, Min(0)] private float damageGrace = 0.35f;
     [SerializeField] private Slider healthBar;
-
-    [Header("Events")] // ⭐ إضافة
-    public UnityEvent<int> OnTakeDamage;
-    public UnityEvent OnDeath; // حدث عند موت اللاعب
-
-    [Header("References")] // ⭐ إضافة
+    public UnityEvent<int> OnTakeDamage = new UnityEvent<int>();
+    public UnityEvent OnDeath = new UnityEvent();
     [SerializeField] private ResultScreen_Functions resultPanel;
     [SerializeField] private GameOverManager gameOverManager;
 
+    public int CurrentHealth { get; private set; }
+    public int MaxHealth => maxHealth;
+    public float HealthPercent => (float)CurrentHealth / maxHealth;
+    public bool IsDead => CurrentHealth == 0;
+    private float vulnerableAt;
+
+    private void Awake() => ResetHealth();
+
     private void Start()
     {
-        currentHealth = maxHealth;
-        UpdateUI();
-
-        // ⭐ البحث التلقائي عن المراجع إذا لم تُعيّن
-        FindReferences();
-    }
-
-    void FindReferences()
-    {
-        if (resultPanel == null)
-            resultPanel = FindObjectOfType<ResultScreen_Functions>();
-
-        if (gameOverManager == null)
-            gameOverManager = FindObjectOfType<GameOverManager>();
-
-        if (resultPanel != null)
-            Debug.Log("✅ Found Result Panel");
-
-        if (gameOverManager != null)
-            Debug.Log("✅ Found Game Over Manager");
+        if (!resultPanel) resultPanel = FindFirstObjectByType<ResultScreen_Functions>();
+        if (!gameOverManager) gameOverManager = GameOverManager.Instance;
     }
 
     public void TakeDamage(int amount)
     {
-        currentHealth -= amount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
-
-        Debug.Log("Player took damage: " + amount + " | Current Health: " + currentHealth);
-
-        // ⭐ تفعيل حدث أخذ الضرر
-        OnTakeDamage?.Invoke(amount);
-
+        if (amount <= 0 || IsDead || Time.timeScale <= 0 || Time.time < vulnerableAt) return;
+        vulnerableAt = Time.time + damageGrace;
+        CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
         UpdateUI();
-
-        if (currentHealth <= 0)
-            Die();
+        OnTakeDamage?.Invoke(amount);
+        if (IsDead) Die();
     }
 
-    // ⭐ دالة للشفاء
     public void Heal(int amount)
     {
-        currentHealth += amount;
-        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        if (IsDead || amount <= 0) return;
+        CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
         UpdateUI();
-        Debug.Log("Player healed: " + amount + " | Current Health: " + currentHealth);
     }
 
     private void UpdateUI()
     {
-        if (healthBar != null)
-            healthBar.value = (float)currentHealth / maxHealth;
+        if (healthBar) healthBar.normalizedValue = HealthPercent;
+    }
+
+    public void Kill()
+    {
+        if (IsDead) return;
+        CurrentHealth = 0;
+        UpdateUI();
+        Die();
     }
 
     private void Die()
     {
-        Debug.Log("Player died!");
-
-        // ⭐⭐ تفعيل حدث الموت ⭐⭐
-        OnDeath?.Invoke();
-
-        // ⭐⭐ طريقة 1: استخدام GameOverManager إذا موجود
-        if (gameOverManager != null)
-        {
-            gameOverManager.TriggerGameOver();
-        }
-        // ⭐⭐ طريقة 2: استخدام ResultPanel مباشرة
-        else if (resultPanel != null)
-        {
-            resultPanel.ShowGameOverScreen();
-        }
-        // ⭐⭐ طريقة 3: إعادة تحميل المشهد (بديل بسيط)
-        else
-        {
-            Debug.LogWarning("No Game Over system found, reloading scene...");
-            Invoke("ReloadScene", 2f);
-        }
-
-        // تعطيل اللاعب
-        DisablePlayer();
-    }
-
-    void DisablePlayer()
-    {
-        // تعطيل المكونات
-        MonoBehaviour[] components = GetComponents<MonoBehaviour>();
-        foreach (var component in components)
-        {
-            if (component != this && component.enabled)
-            {
-                component.enabled = false;
-            }
-        }
-
-        // تعطيل الفيزياء
-        Rigidbody2D rb = GetComponent<Rigidbody2D>();
-        if (rb != null) rb.simulated = false;
-
-        Collider2D collider = GetComponent<Collider2D>();
-        if (collider != null) collider.enabled = false;
-
-        // تأثيرات بصرية
-        SpriteRenderer sprite = GetComponent<SpriteRenderer>();
-        if (sprite != null)
-        {
+        // Disable only this actor. The UI input module must still receive Retry/Home.
+        foreach (var behaviour in GetComponents<MonoBehaviour>())
+            if (behaviour && behaviour != this) behaviour.enabled = false;
+        if (TryGetComponent<Rigidbody2D>(out var body)) body.simulated = false;
+        if (TryGetComponent<Animator>(out var animator)) animator.enabled = false;
+        if (TryGetComponent<SpriteRenderer>(out var sprite))
             sprite.color = new Color(0.3f, 0.3f, 0.3f, 0.5f);
-        }
 
-        // إخفاء بعد فترة
-        Invoke("HidePlayer", 1f);
+        OnDeath?.Invoke();
+        if (gameOverManager) gameOverManager.TriggerGameOver();
+        else if (resultPanel) resultPanel.ShowGameOverScreen();
+        else Invoke(nameof(ReloadScene), 2f);
     }
 
-    void HidePlayer()
-    {
-        gameObject.SetActive(false);
-    }
+    private void ReloadScene() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
-    void ReloadScene()
-    {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(
-            UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
-    }
-
-    // ⭐ اختبار يدوي من الإنسبكتور
     [ContextMenu("Test Take Damage")]
-    public void TestDamage()
-    {
-        TakeDamage(1);
-    }
+    public void TestDamage() => TakeDamage(1);
 
     [ContextMenu("Test Die")]
-    public void TestDie()
-    {
-        Die();
-    }
+    public void TestDie() => Kill();
 
     [ContextMenu("Reset Health")]
     public void ResetHealth()
     {
-        currentHealth = maxHealth;
+        CurrentHealth = maxHealth;
+        vulnerableAt = 0;
         UpdateUI();
-        Debug.Log("Health reset to max");
     }
-
-    // ⭐ خاصيات للقراءة فقط
-    public int CurrentHealth => currentHealth;
-    public int MaxHealth => maxHealth;
-    public float HealthPercent => (float)currentHealth / maxHealth;
 }

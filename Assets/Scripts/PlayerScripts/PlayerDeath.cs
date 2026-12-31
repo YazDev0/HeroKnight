@@ -1,29 +1,23 @@
-﻿using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine;
 
+[RequireComponent(typeof(PlayerHealth))]
 public class PlayerDeath : MonoBehaviour
 {
-    void OnTriggerEnter2D(Collider2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Spike"))
+        if (!other.CompareTag("Spike")) return;
+        foreach (var body in GetComponents<Collider2D>())
         {
-            Die();
+            if (body.enabled && !body.isTrigger && body.IsTouching(other))
+            {
+                GetComponent<PlayerHealth>().Kill();
+                return;
+            }
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Spike"))
-        {
-            Die();
-        }
-    }
-
-    void Die()
-    {
-        // إعادة السيين باستخدام رقمه
-        int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
-        SceneManager.LoadScene("MainMenu");
-        Debug.Log("💀 Player died! Restarting level...");
+        if (collision.gameObject.CompareTag("Spike")) GetComponent<PlayerHealth>().Kill();
     }
 }

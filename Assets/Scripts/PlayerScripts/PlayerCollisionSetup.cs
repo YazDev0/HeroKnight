@@ -1,22 +1,30 @@
 using UnityEngine;
 
+// Spawned enemies must ignore the player's solid body, but never the sword triggers.
 public class PlayerCollisionSetup : MonoBehaviour
 {
-    [Header("Tag")]
-    [SerializeField] private string enemyTag = "Enemy"; //  «ﬁ «·√⁄œ«¡
-
-    private void Awake()
+    private void OnEnable()
     {
-        Collider2D playerCollider = GetComponent<Collider2D>();
-
-        //  Ã«Â· «· ’«œ„ „⁄ ﬂ· «·√⁄œ«¡ ›Ì «·„‘Âœ
-        foreach (GameObject enemy in GameObject.FindGameObjectsWithTag(enemyTag))
+        if (CompareTag("Enemy"))
         {
-            Collider2D enemyCollider = enemy.GetComponent<Collider2D>();
-            if (enemyCollider != null)
-            {
-                Physics2D.IgnoreCollision(playerCollider, enemyCollider, true);
-            }
+            IgnoreBody(GameObject.FindGameObjectWithTag("Player"));
+        }
+        else if (CompareTag("Player"))
+        {
+            foreach (var enemy in GameObject.FindGameObjectsWithTag("Enemy"))
+                IgnoreBody(enemy);
+        }
+    }
+
+    private void IgnoreBody(GameObject other)
+    {
+        if (!other) return;
+        foreach (var body in GetComponents<Collider2D>())
+        {
+            if (!body.enabled || body.isTrigger) continue;
+            foreach (var collider in other.GetComponents<Collider2D>())
+                if (collider.enabled && !collider.isTrigger)
+                    Physics2D.IgnoreCollision(body, collider);
         }
     }
 }

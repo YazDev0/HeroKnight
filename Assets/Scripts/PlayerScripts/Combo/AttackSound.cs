@@ -12,6 +12,6 @@ public class AttackSound : MonoBehaviour
 
     public void PlayAttackSound()
     {
-        audioSource.PlayOneShot(attackClip);
+        if (audioSource && attackClip) audioSource.PlayOneShot(attackClip);
     }
 }

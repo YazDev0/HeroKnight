@@ -12,7 +12,9 @@ public class AttackFlipSimple : MonoBehaviour
 
     [SerializeField] private SpriteRenderer playerSprite;
 
-    void LateUpdate()
+    void LateUpdate() => ApplyFacing();
+
+    public void ApplyFacing()
     {
         if (playerSprite == null) return;
 

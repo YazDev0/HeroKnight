@@ -40,7 +40,8 @@ public class EnemyWaveManager : MonoBehaviour
     [Header("⚙️ System Settings")]
     public int currentWave = 0;
     public bool autoStart = true;
-    public float timeBetweenWaves = 3f;
+    [Min(0)] public float timeBetweenWaves = 3f;
+    [Min(0)] public float spawnInterval = 0.45f;
     public bool showWinPanelOnComplete = true; // ⭐ إضافة: عرض بانل الفوز
 
     [Header("🔗 References")]
@@ -48,270 +49,141 @@ public class EnemyWaveManager : MonoBehaviour
     public EnemySpawnTracker spawnTracker; // Tracker script
     public ResultScreen_Functions resultPanel; // ⭐ إضافة: رابط لبانل النتائج
 
-    private List<GameObject> activeEnemies = new List<GameObject>();
-    private bool isWaveActive = false;
-    private bool allWavesCompleted = false;
+    private int pending;
+    private int nextPoint;
+    private float spawnAt;
+    private bool isWaveActive;
+    private bool allWavesCompleted;
+    private GameOverManager gameOver;
 
-    void Start()
+    public int RemainingEnemies => pending + (spawnTracker ? spawnTracker.Count : 0);
+
+    private void Awake()
     {
-        // Auto-find player if not assigned
-        if (player == null)
-        {
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null) player = playerObj.transform;
-        }
-
-        // Find result panel if not assigned
-        if (resultPanel == null)
-        {
-            resultPanel = FindObjectOfType<ResultScreen_Functions>();
-            if (resultPanel != null)
-                Debug.Log($"✅ Found result panel: {resultPanel.gameObject.name}");
-        }
-
-        // Create tracker if not assigned
-        if (spawnTracker == null)
-        {
-            spawnTracker = gameObject.AddComponent<EnemySpawnTracker>();
-            spawnTracker.Initialize(this);
-        }
-
-        if (autoStart)
-        {
-            StartCoroutine(StartWaveWithDelay(0, 1f));
-        }
+        if (!spawnTracker) spawnTracker = gameObject.AddComponent<EnemySpawnTracker>();
     }
 
-    System.Collections.IEnumerator StartWaveWithDelay(int waveIndex, float delay)
+    private void Start()
     {
-        yield return new WaitForSeconds(delay);
-        StartWave(waveIndex);
+        if (!player)
+        {
+            var hero = GameObject.FindGameObjectWithTag("Player");
+            if (hero) player = hero.transform;
+        }
+        if (!resultPanel) resultPanel = FindFirstObjectByType<ResultScreen_Functions>();
+        gameOver = GameOverManager.Instance;
+        if (autoStart) Invoke(nameof(StartCurrentWave), 1f);
     }
 
     public void StartWave(int waveIndex)
     {
-        if (waveIndex >= enemyWaves.Count)
-        {
-            Debug.Log("🎉 All waves completed!");
-
-            // ⭐⭐ استدعاء بانل الفوز عند اكتمال كل الموجات ⭐⭐
-            if (showWinPanelOnComplete && !allWavesCompleted)
-            {
-                allWavesCompleted = true;
-                ShowWinPanel();
-            }
-            return;
-        }
-
-        currentWave = waveIndex;
+        if (enemyWaves == null || waveIndex < 0 || waveIndex >= enemyWaves.Count) return;
         EnemyWave wave = enemyWaves[waveIndex];
-
-        Debug.Log($"🚀 Started Wave {waveIndex + 1}: {wave.waveName}");
-
-        // Clean up any remaining enemies
-        CleanUpOldEnemies();
-
-        // Spawn wave enemies
-        SpawnWaveEnemies(wave);
-
-        isWaveActive = true;
-    }
-
-    void SpawnWaveEnemies(EnemyWave wave)
-    {
-        if (wave.enemyPrefabs.Length == 0 || wave.spawnPoints.Length == 0)
+        if (wave == null || wave.enemyCount < 0 || (wave.enemyCount > 0 && !IsConfigured(wave)))
         {
-            Debug.LogError("❌ Make sure enemyPrefabs and spawnPoints are filled in the wave!");
+            Debug.LogError($"Wave {waveIndex + 1} needs valid spawn points and enemy prefabs.", this);
             return;
         }
 
-        for (int i = 0; i < wave.enemyCount; i++)
-        {
-            // Randomly select enemy type and spawn point
-            GameObject enemyPrefab = wave.enemyPrefabs[Random.Range(0, wave.enemyPrefabs.Length)];
-            Transform spawnPoint = wave.spawnPoints[Random.Range(0, wave.spawnPoints.Length)];
-
-            // Create enemy
-            GameObject enemy = Instantiate(enemyPrefab, spawnPoint.position, Quaternion.identity);
-
-            // Configure enemy based on wave settings
-            ConfigureEnemyForWave(enemy, wave);
-
-            activeEnemies.Add(enemy);
-        }
-
-        Debug.Log($"👾 Spawned {wave.enemyCount} enemies for Wave {currentWave + 1}");
+        CancelInvoke();
+        spawnTracker.ClearWave();
+        currentWave = waveIndex;
+        allWavesCompleted = false;
+        isWaveActive = true;
+        pending = wave.enemyCount;
+        nextPoint = pending > 0 ? Random.Range(0, wave.spawnPoints.Length) : 0;
+        spawnAt = Time.time;
     }
 
-    void ConfigureEnemyForWave(GameObject enemy, EnemyWave wave)
+    private static bool IsConfigured(EnemyWave wave)
     {
-        // 1. Modify EnhancedEnemyState component (if exists)
-        EnhancedEnemyState enemyState = enemy.GetComponent<EnhancedEnemyState>();
-        if (enemyState != null)
-        {
-            // You can modify detection and attack ranges here
-            Debug.Log($"⚡ Configured enemy for wave: {wave.waveName}");
-        }
-
-        // 2. Add tracking script to enemy
-        EnemyWaveLink waveLink = enemy.AddComponent<EnemyWaveLink>();
-        waveLink.SetWaveManager(this);
+        if (wave.enemyPrefabs == null || wave.enemyPrefabs.Length == 0 ||
+            wave.spawnPoints == null || wave.spawnPoints.Length == 0) return false;
+        foreach (var point in wave.spawnPoints)
+            if (!point) return false;
+        foreach (var prefab in wave.enemyPrefabs)
+            if (!prefab || !prefab.activeSelf || !prefab.GetComponent<EnemyHealthSystem>()
+                || !prefab.GetComponent<EnhancedEnemyState>()) return false;
+        return true;
     }
 
-    // Called when an enemy dies
-    public void OnEnemyDeath(GameObject enemy)
+    private void Update()
     {
-        if (activeEnemies.Contains(enemy))
+        if (!isWaveActive || Time.timeScale <= 0 || (gameOver && !gameOver.IsGameActive())) return;
+
+        // Alternate entrances. Do not finish during a gap between spawns.
+        while (pending > 0 && Time.time >= spawnAt)
         {
-            activeEnemies.Remove(enemy);
-
-            Debug.Log($"💀 Enemy died. Remaining: {activeEnemies.Count}");
-
-            // Check if wave is completed
-            if (activeEnemies.Count == 0 && isWaveActive)
-            {
-                WaveCompleted();
-            }
+            Spawn(enemyWaves[currentWave]);
+            pending--;
+            spawnAt = Time.time + spawnInterval;
         }
-    }
+        spawnTracker.RemoveDestroyed();
+        if (RemainingEnemies != 0) return;
 
-    void WaveCompleted()
-    {
-        Debug.Log($"✅ Wave {currentWave + 1} completed!");
         isWaveActive = false;
-
-        // Move to next wave
         if (currentWave + 1 < enemyWaves.Count)
-        {
-            Invoke("StartNextWave", timeBetweenWaves);
-        }
+            Invoke(nameof(ForceNextWave), timeBetweenWaves);
         else
-        {
-            // ⭐⭐ اكتملت كل الموجات - عرض بانل الفوز ⭐⭐
-            if (showWinPanelOnComplete)
-            {
-                Debug.Log("🏆 All waves completed! Showing win panel...");
-                ShowWinPanel();
-            }
-            else
-            {
-                Debug.Log("🏆 You won! All waves completed");
-            }
-        }
+            CompleteLevel();
     }
 
-    // ⭐⭐ دالة لعرض بانل الفوز ⭐⭐
-    void ShowWinPanel()
+    private void Spawn(EnemyWave wave)
     {
-        if (resultPanel != null)
-        {
-            Debug.Log("🎊 Calling result panel to show victory screen");
-
-            // استدعاء دالة ShowResultScreen في ResultPanel
-            resultPanel.ShowResultScreen();
-
-            // إيقاف اللعبة
-            Time.timeScale = 0;
-        }
-        else
-        {
-            Debug.LogError("❌ Result panel reference is missing!");
-
-            // بديل: إنشاء بانل فوز بسيط
-            CreateSimpleWinPanel();
-        }
+        GameObject prefab = wave.enemyPrefabs[Random.Range(0, wave.enemyPrefabs.Length)];
+        Transform point = wave.spawnPoints[nextPoint];
+        nextPoint = (nextPoint + 1) % wave.spawnPoints.Length;
+        var enemy = Instantiate(prefab, point.position, Quaternion.identity);
+        enemy.GetComponent<EnhancedEnemyState>().Configure(player, wave);
+        enemy.GetComponent<EnemyHealthSystem>().SetStartingHealth(wave.healthMultiplier);
+        if (!enemy.TryGetComponent<EnemyWaveLink>(out var link))
+            link = enemy.AddComponent<EnemyWaveLink>();
+        link.SetWaveManager(this);
+        spawnTracker.TrackEnemy(enemy);
     }
 
-    // بديل إذا مافيه ResultPanel
-    void CreateSimpleWinPanel()
+    public void OnEnemyDeath(GameObject enemy) => spawnTracker.UntrackEnemy(enemy);
+
+    private void CompleteLevel()
     {
-        Debug.Log("⭐ Creating simple win message");
-
-        // يمكنك هنا إنشاء UI بسيط أو عرض رسالة في الكونسول
-        // أو تحميل مشهد الفوز
+        if (allWavesCompleted) return;
+        allWavesCompleted = true;
+        if (!showWinPanelOnComplete) return;
+        if (gameOver) gameOver.TriggerVictory();
+        else if (resultPanel) resultPanel.ShowVictoryScreen();
     }
 
-    void StartNextWave()
-    {
-        currentWave++;
-        StartWave(currentWave);
-    }
-
-    void CleanUpOldEnemies()
-    {
-        foreach (GameObject enemy in activeEnemies)
-        {
-            if (enemy != null)
-                Destroy(enemy);
-        }
-        activeEnemies.Clear();
-    }
-
-    // Context menu commands for testing
     [ContextMenu("Start Current Wave")]
-    public void StartCurrentWave()
-    {
-        StartWave(currentWave);
-    }
+    public void StartCurrentWave() => StartWave(currentWave);
 
     [ContextMenu("Start Next Wave")]
     public void ForceNextWave()
     {
-        if (isWaveActive)
+        if (currentWave + 1 < enemyWaves.Count) StartWave(currentWave + 1);
+        else
         {
-            // Kill all remaining enemies
-            foreach (GameObject enemy in activeEnemies.ToArray())
-            {
-                if (enemy != null)
-                {
-                    EnemyHealthSystem health = enemy.GetComponent<EnemyHealthSystem>();
-                    if (health != null)
-                    {
-                        health.TakeDamage(999);
-                    }
-                }
-            }
+            CancelInvoke();
+            isWaveActive = false;
+            pending = 0;
+            spawnTracker.ClearWave();
+            CompleteLevel();
         }
-        StartNextWave();
     }
 
     [ContextMenu("Restart Current Wave")]
-    public void RestartCurrentWave()
-    {
-        CleanUpOldEnemies();
-        isWaveActive = false;
-        StartWave(currentWave);
-    }
+    public void RestartCurrentWave() => StartCurrentWave();
 
-    // ⭐⭐ اختبار: عرض بانل الفوز يدوياً ⭐⭐
     [ContextMenu("Test Win Panel")]
     public void TestWinPanel()
     {
-        ShowWinPanel();
+        if (resultPanel) resultPanel.ShowVictoryScreen();
     }
 
-    void OnGUI()
+    private void OnGUI()
     {
-        // Display wave info for testing
-        if (Application.isPlaying)
-        {
-            GUIStyle style = new GUIStyle(GUI.skin.box);
-            style.fontSize = 16;
-            style.normal.textColor = Color.white;
-
-            string waveInfo = $"Wave: {currentWave + 1}/{enemyWaves.Count}\n";
-            waveInfo += $"Remaining Enemies: {activeEnemies.Count}\n";
-
-            if (allWavesCompleted)
-            {
-                waveInfo += "🏆 ALL WAVES COMPLETED!";
-            }
-            else if (currentWave < enemyWaves.Count)
-            {
-                waveInfo += $"Wave Name: {enemyWaves[currentWave].waveName}";
-            }
-
-            GUI.Box(new Rect(10, 10, 250, 80), waveInfo, style);
-        }
+        if (enemyWaves == null || currentWave < 0 || currentWave >= enemyWaves.Count) return;
+        string label = allWavesCompleted ? "ALL WAVES COMPLETED!" : enemyWaves[currentWave].waveName;
+        GUI.Box(new Rect(10, 10, 250, 80),
+            $"Wave: {currentWave + 1}/{enemyWaves.Count}\nRemaining Enemies: {RemainingEnemies}\n{label}");
     }
 }

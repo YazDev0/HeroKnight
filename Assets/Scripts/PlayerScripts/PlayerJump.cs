@@ -2,64 +2,33 @@ using UnityEngine;
 
 public class PlayerJump : MonoBehaviour
 {
-
     [SerializeField] private PlayerMovementState playerMovementState;
     [SerializeField] private Rigidbody2D rigidbody;
     [SerializeField] private float jumpForce = 6;
-    [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private float doubleJumpForce;
-    private float playerHalfHeight;
+    private CapsuleCollider2D body;
     private bool canDoubleJump;
+    private int groundMask;
 
-
-
-
-
-    private void Start()
+    private void Awake()
     {
-        playerHalfHeight = spriteRenderer.bounds.extents.y;
+        body = GetComponent<CapsuleCollider2D>();
+        groundMask = LayerMask.GetMask("Ground");
     }
 
-    void Update()
+    private void Update()
     {
+        if (Time.timeScale <= 0 || !Input.GetKeyDown(KeyCode.Space)) return;
+        // The swing sprites change size. Only the player's capsule defines the feet.
+        Bounds bounds = body.bounds;
+        bool grounded = rigidbody.linearVelocity.y <= 0.01f &&
+            Physics2D.Raycast(bounds.center, Vector2.down, bounds.extents.y + 0.08f, groundMask);
+        if (!grounded && !canDoubleJump) return;
 
-        if (Input.GetKeyDown(KeyCode.Space) && GetIsGrounded())
-        {
-            playerMovementState.SetMoveState(PlayerMovementState.MoveState.Jump);
-
-            Jump(jumpForce);
-        }
-        else if (Input.GetKeyDown(KeyCode.Space) && !GetIsGrounded() && canDoubleJump)
-        {
-            rigidbody.linearVelocity = Vector2.zero;
-            rigidbody.angularVelocity = 0;
-            Jump(doubleJumpForce);
-            canDoubleJump = false;
-            playerMovementState.SetMoveState(PlayerMovementState.MoveState.Double_Jump);
-
-        }
-    }
-
-    private bool GetIsGrounded()
-    {
-        bool hit =  Physics2D.Raycast(transform.position, Vector2.down, playerHalfHeight + 0.1f, LayerMask.GetMask("Ground"));
-        if(hit)
-        {
-            canDoubleJump = true;
-        }
-
-        return hit;
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        GetIsGrounded();
-    }
-
-    private void Jump(float force)
-    {
-        rigidbody.AddForce(Vector2.up * force, ForceMode2D.Impulse);
-   
-    
+        canDoubleJump = grounded;
+        rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, 0);
+        rigidbody.AddForce(Vector2.up * (grounded ? jumpForce : doubleJumpForce), ForceMode2D.Impulse);
+        playerMovementState.SetMoveState(grounded ? PlayerMovementState.MoveState.Jump
+            : PlayerMovementState.MoveState.Double_Jump);
     }
 }
